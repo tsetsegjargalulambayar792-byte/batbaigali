@@ -2,953 +2,455 @@
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1200">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>БатБайгаль Cakery — Menu</title>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#1a5c38;--green-dark:#0f3d25;--green-light:#eaf4ee;--gold:#e8a020;--pill:#20522a;--text:#1a1a1a;--muted:#777;--border:#e8e8e8;--bg:#f4f6f4;--white:#fff;--radius:20px;--img:210px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button{font:inherit}
 
-  :root {
-    --green: #1a5c38;
-    --green-dark: #0f3d25;
-    --green-light: #eaf4ee;
-    --gold: #e8a020;
-    --text: #1a1a1a;
-    --muted: #777;
-    --border: #e8e8e8;
-    --bg: #f4f6f4;
-    --white: #ffffff;
-    --radius: 20px;
-  }
-  .hero-header {
-  position: relative;
-  height: 500px;
-  overflow: hidden;
+/* HERO */
+.hero{position:relative;height:500px;overflow:hidden;background:var(--green-dark)}
+.slider{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.overlay{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:1rem}
+.logo{width:360px;max-width:82vw;margin-top:1.5rem;background:var(--pill);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:.55rem 1.5rem}
+.tagline{margin-top:1rem;font-style:italic;font-size:1rem;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.contact-pill{margin-top:1.5rem;display:inline-flex;align-items:center;gap:.75rem;background:var(--pill);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:.55rem 1.5rem;font-size:.82rem;color:rgba(255,255,255,.85);text-decoration:none}
+.contact-pill strong{font-size:1.1rem;color:#fff;letter-spacing:1px}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;overflow-x:auto;scrollbar-width:none;display:flex}
+nav::-webkit-scrollbar{display:none}
+.nav-inner{display:flex;padding:0 1rem;white-space:nowrap;margin:0 auto}
+.nav-tab{font-size:.78rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:1rem 1.1rem;border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+.nav-tab:hover{color:var(--green)}
+.nav-tab.active{color:var(--green);border-bottom-color:var(--green)}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:3rem 1.5rem 5rem}
+.section-header{margin-bottom:2rem}
+.section-header h2{font-size:1.9rem;font-weight:300;color:var(--green-dark);letter-spacing:1px}
+.section-header h2 em{font-size:1rem;color:var(--muted);font-weight:400;margin-left:.5rem}
+.section-header p{font-size:.88rem;color:var(--muted);margin-top:.4rem}
+
+.price-grid{background:var(--pill);border-radius:20px;padding:32px;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;margin-bottom:1rem}
+.pg-size{font-size:32px;font-weight:900}
+.pg-price{font-size:22px;font-weight:700;color:var(--gold);margin:4px 0}
+.pg-desc{font-size:12px;color:rgba(255,255,255,.55)}
+
+.cat{display:flex;align-items:center;gap:1rem;margin:2.5rem 0 .5rem}
+.cat h3{font-size:.68rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--green);white-space:nowrap}
+.cat::after{content:'';flex:1;height:1px;background:var(--border)}
+.block:first-child .cat{margin-top:0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2.5rem 1.5rem;padding-top:1.5rem}
+.cake-card{background:var(--white);border-radius:var(--radius);padding:0 1rem 1.25rem;display:flex;flex-direction:column;align-items:center;position:relative;transition:transform .2s,box-shadow .2s;box-shadow:0 2px 12px rgba(0,0,0,.07);margin-top:calc(var(--img)*.36 + 10px)}
+.cake-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(26,92,56,.15)}
+.cake-img-wrap{position:absolute;top:calc(var(--img)*-.36);left:50%;transform:translateX(-50%);width:var(--img);height:var(--img)}
+.cake-img-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.cake-body{margin-top:calc(var(--img)*.66);text-align:center;width:100%;display:flex;flex-direction:column;flex:1}
+.cake-name{font-size:1rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.cake-name-mn{font-size:.75rem;color:var(--muted);font-style:italic;margin-bottom:.4rem}
+.cake-ing{font-size:.73rem;color:var(--muted);line-height:1.55;margin:.3rem 0 1rem;white-space:pre-line}
+.prices{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:.75rem}
+.chip{background:var(--green-light);color:var(--green);border-radius:6px;padding:3px 9px;font-size:.75rem;font-weight:700}
+.chip.gold{background:#fff8e6;color:#9a6800}
+.cake-btn{display:block;width:100%;margin-top:auto;background:var(--green);color:#fff;border:none;border-radius:10px;padding:.6rem .5rem;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;text-align:center;transition:background .15s}
+button.cake-btn{cursor:pointer}
+button.cake-btn:hover{background:var(--green-dark)}
+
+.wedding-card{background:var(--green);color:#fff;border-radius:var(--radius);padding:1.5rem;align-self:end;position:relative}
+.wedding-card h4{font-size:1.1rem;font-weight:300;color:var(--gold);margin-bottom:.3rem;letter-spacing:1px}
+.wedding-card p{font-size:.78rem;opacity:.7;margin-bottom:1rem}
+.tier-row{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid rgba(255,255,255,.13);padding:.5rem 0;font-size:.82rem}
+.tier-row .tn{color:rgba(255,255,255,.75)}
+.tier-row .tp{font-weight:700;color:var(--gold)}
+.note{font-size:.78rem;font-style:italic;color:var(--muted);margin-top:1.5rem;padding:1rem;border-left:3px solid var(--green-light)}
+
+footer{background:var(--green-dark);color:rgba(255,255,255,.65);text-align:center;padding:2rem;font-size:.82rem;line-height:1.6}
+footer strong{color:#fff;font-size:1.3rem;display:block;margin-bottom:.3rem}
+
+.modal{display:none;position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,.5);overflow:auto}
+.modal.open{display:block}
+.modal-content{background:#fff;width:90%;max-width:420px;margin:12vh auto;padding:30px;border-radius:20px;text-align:center;position:relative;animation:fadeIn .3s ease}
+.close{position:absolute;top:8px;right:16px;font-size:32px;cursor:pointer;background:none;border:none;line-height:1}
+.modal-content h2{margin-bottom:15px}
+.modal-content p{line-height:1.7;margin-bottom:25px}
+.modal-buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.call-btn,.fb-btn{padding:12px 20px;border-radius:12px;text-decoration:none;color:#fff;font-weight:600}
+.call-btn{background:#d4af37}.fb-btn{background:#1877f2}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+
+@media (max-width:700px){
+  :root{--img:150px}
+  .hero{height:380px}
+  main{padding:2rem .9rem 4rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.6rem .8rem}
+  .cake-card{padding:0 .6rem 1rem}
+  .cake-name{font-size:.85rem}
+  .price-grid{grid-template-columns:repeat(2,1fr);padding:20px}
+  .section-header h2{font-size:1.5rem}
 }
 
-.slider {
-  position: absolute;
-  inset: 0;
-}
+/* ================= EDIT MODE ================= */
+.editing{padding-bottom:120px}
+.editing [data-k]{outline:1.5px dashed transparent;outline-offset:2px;border-radius:4px;cursor:text;min-width:1.5em;display:inline-block}
+.editing div[data-k],.editing p[data-k],.editing h3[data-k],.editing h4[data-k]{display:block}
+.editing .cake-btn[data-k]{display:block}
+.editing [data-k]:hover{outline-color:rgba(232,160,32,.7)}
+.editing [data-k]:focus{outline:2px solid var(--gold);background:rgba(255,248,230,.25)}
+.editing [data-k].empty::before{content:attr(data-ph);opacity:.45;font-style:italic}
+.editing .cake-card:hover{transform:none}
+.editing img[data-img]{cursor:pointer;outline:2px dashed transparent;border-radius:10px}
+.editing img[data-img]:hover{outline-color:var(--gold)}
+img.noimg{background:repeating-linear-gradient(45deg,#eee,#eee 8px,#f7f7f7 8px,#f7f7f7 16px);border-radius:14px;min-height:60px}
+.ctl{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.ctl button,.mini{border:1px solid #d9d9d9;background:#fff;color:#333;border-radius:8px;padding:3px 7px;font-size:.72rem;cursor:pointer;line-height:1.2}
+.ctl button:hover,.mini:hover{background:#fff4dc;border-color:var(--gold)}
+.ctl button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.card-ctl{position:absolute;top:6px;right:6px;z-index:5;flex-direction:column}
+.card-ctl button{padding:3px 6px}
+.chipw{display:inline-flex;align-items:center;gap:2px}
+.chipw .mini{padding:1px 5px;font-size:.65rem}
+.block{position:relative}
+.editing .block{border:1px dashed transparent;border-radius:14px;padding:.4rem;margin:0 -.4rem}
+.editing .block:hover{border-color:#d6d6d6}
+.block-ctl{position:absolute;top:-12px;right:8px;z-index:20;display:none}
+.editing .block:hover>.block-ctl{display:flex}
+.add-card{border:2px dashed #c9d6cd;border-radius:var(--radius);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;min-height:180px;margin-top:calc(var(--img)*.36 + 10px);color:var(--green);background:rgba(255,255,255,.5)}
+.add-card button{border:none;background:var(--green);color:#fff;border-radius:10px;padding:.55rem .9rem;font-weight:700;cursor:pointer;font-size:.8rem}
+.add-card button.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
+.adders{display:flex;flex-wrap:wrap;gap:8px;margin-top:2.5rem;padding:1rem;border:2px dashed #c9d6cd;border-radius:14px;align-items:center}
+.adders b{font-size:.8rem;color:var(--green);margin-right:4px}
+.sec-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff8e6;border:1px solid #f1d9a6;border-radius:12px;padding:.6rem .8rem;margin-bottom:1.5rem;font-size:.8rem}
+.sec-bar .lbl{color:#9a6800;font-weight:700}
+.sec-bar [data-k]{background:#fff;padding:2px 8px;font-weight:700}
+.nav-add{color:var(--gold)!important}
+.banner-strip{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px;background:rgba(0,0,0,.45);overflow-x:auto;align-items:center}
+.banner-strip .bt{position:relative;flex:none}
+.banner-strip img{width:86px;height:52px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent;display:block}
+.banner-strip img:hover{border-color:var(--gold)}
+.banner-strip .x{position:absolute;top:-4px;right:-4px;background:#c0392b;color:#fff;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;cursor:pointer}
+.banner-strip .lbl{color:#fff;font-size:.72rem;font-weight:700;margin-right:4px;flex:none}
+.wedding-card .mini{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
 
-.slide {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-  animation: fade 25s infinite;
-}
-
-/* Баннер зургууд */
-.slide:nth-child(1) {
-  background-image: url("images/banner.jpg");
-  animation-delay: 0s;
-}
-
-.slide:nth-child(2) {
-  background-image: url("images/banner1.jpg");
-  animation-delay: 5s;
-}
-
-.slide:nth-child(3) {
-  background-image: url("images/banner5.jpg");
-  animation-delay: 10s;
-}
-.slide:nth-child(4) {
-  background-image: url("images/banner4.jpg");
-  animation-delay: 15s;
-}
-.slide:nth-child(5) {
-  background-image: url("images/banner6.jpg");
-  animation-delay: 20s;
-}
-@keyframes fade {
-  10%, 10% {
-    opacity: 1;
-  }
-  50%, 50% {
-    opacity: 0;
-  }
-}
-
-.overlay {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: rgba(0,0,0,0);
-  color: white;
-  text-align: center;
-  border-radius: 30px;
-}
-
-  .modal{
-    display:none;
-    position:fixed;
-    z-index:9999;
-    left:0;
-    top:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.5);
-}
-
-.modal-content{
-    background:#fff;
-    width:90%;
-    max-width:400px;
-    margin:10% auto;
-    padding:30px;
-    border-radius:20px;
-    text-align:center;
-    position:relative;
-    animation:fadeIn 0.3s ease;
-}
-
-.close{
-    position:absolute;
-    top:10px;
-    right:18px;
-    font-size:32px;
-    cursor:pointer;
-}
-
-.modal-content h2{
-    margin-bottom:15px;
-}
-
-.modal-content p{
-    line-height:1.7;
-    margin-bottom:25px;
-}
-
-.modal-buttons{
-    display:flex;
-    gap:15px;
-    justify-content:center;
-    flex-wrap:wrap;
-}
-
-.call-btn,
-.fb-btn{
-    padding:12px 20px;
-    border-radius:12px;
-    text-decoration:none;
-    color:#fff;
-    font-weight:600;
-}
-
-.call-btn{
-    background:#d4af37;
-}
-
-.fb-btn{
-    background:#1877f2;
-}
-
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(-20px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-.logo {
-  width: 360px;
-    margin-top: 1.5rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    background: #20522a;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 50px;
-    padding: 0.55rem 1.5rem;
-    font-size: 0.82rem;
-    color: rgba(255,255,255,0.85);
-}
-
-
-  body {
-    font-family: 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
-
-  /* HEADER */
-  header {
-    background: linear-gradient(160deg, #0f3d25 0%, #1a5c38 60%, #2d8a57 100%);
-    color: white;
-    padding: 3rem 2rem 2.5rem;
-    text-align: center;
-  }
-  .tagline {
-    margin-top: 1rem;
-    font-style: italic;
-    font-size: 1rem;
-    color: rgba(255,255,255,0.75);
-  }
-  .contact-pill {
-    margin-top: 1.5rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    background:#20522a;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 50px;
-    padding: 0.55rem 1.5rem;
-    font-size: 0.82rem;
-    color: rgba(255,255,255,0.85);
-  }
-  .contact-pill strong { font-size: 1.1rem; color: white; letter-spacing: 1px; }
-
-  /* NAV */
-  nav {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    display: flex;
-    justify-content: center;
-    top: 0;
-    z-index: 100;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  nav::-webkit-scrollbar { display: none; }
-  .nav-inner { display: flex; padding: 0 1.5rem; white-space: nowrap; }
-  .nav-tab {
-    justify-content: center;
-    align-items: center;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 1rem 1.2rem;
-    border: none;
-    background: none;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .nav-tab:hover { color: var(--green); }
-  .nav-tab.active { color: var(--green); border-bottom-color: var(--green); }
-
-  /* MAIN */
-  main { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
-  .section { display: none; }
-  .section.active { display: block; }
-
-  .section-header { margin-bottom: 2.5rem; }
-  .section-header h2 {
-    font-size: 1.9rem;
-    font-weight: 300;
-    color: var(--green-dark);
-    letter-spacing: 1px;
-  }
-  .section-header h2 em {
-    font-size: 1rem;
-    color: var(--muted);
-    font-weight: 400;
-    margin-left: 0.5rem;
-  }
-  .section-header p {
-    font-size: 0.88rem;
-    color: var(--muted);
-    margin-top: 0.4rem;
-  }
-
-.price-grid {
-  background: #20522a;
-  border-radius: 20px;
-  padding: 32px;
-  color: white;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 GRID FIXED */
-  gap: 20px;
-  text-align: center;
-}
-
-.size {
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--sage);
-}
-
-.price {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--gold);
-  margin: 4px 0;
-}
-
-.desc {
-  font-size: 12px;
-  color: rgba(255,255,255,0.5);
-}
-
-/* 📱 Responsive 
-@media (max-width: 768px) {
-  .price-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 480px) {
-  .price-grid {
-    grid-template-columns: 1fr;
-  }
-}
-*/
-  /* SIZE BANNER
-  .size-banner {
-    background: var(--green);
-    color: white;
-    border-radius: 14px;
-    padding: 1rem 1.5rem;
-    margin-bottom: 2rem;
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-    font-size: 1rem;
-  }
-  .size-banner span { opacity: 0.7; }
-  .size-banner strong { color: var(--gold); margin-left: 6px; }
-
-  /* CATEGORY */
-  .cat {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 2.5rem 0 1.5rem;
-  }
-  .cat:first-child { margin-top: 0; }
-  .cat h3 {
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--green);
-    white-space: nowrap;
-  }
-  .cat::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-
-  /* CARD GRID */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 2.5rem 1.5rem;
-    padding-top: 1.5rem;
-  }
-
-  /* THE FLOATING CARD */
-  .cake-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 0 1rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-    margin-top: 60px;
-  }
-  .cake-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 32px rgba(26,92,56,0.15);
-  }
-
-  /* FLOATING IMAGE */
-  .cake-img-wrap {
-    position: absolute;
-    top: -80px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 220px;
-    height: 220px;
-  }
-  .cake-img-wrap img {
-    width: 100%;
-    height: 100%;
-  }
-
-  /* CARD BODY */
-  .cake-body {
-    margin-top: 80px;
-    text-align: center;
-    width: 100%;
-  }
-  .cake-name {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-    margin-top: 60px;
-  }
-  .cake-name-mn {
-    font-size: 0.75rem;
-    color: var(--muted);
-    font-style: italic;
-    margin-bottom: 0.6rem;
-  }
-  .cake-ing {
-    font-size: 0.73rem;
-    color: var(--muted);
-    line-height: 1.55;
-    margin-bottom: 1rem;
-  }
-
-  /* ADD TO CART button */
-  .cake-btn {
-    display: block;
-    width: 100%;
-    background: var(--green);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 0.6rem 0.5rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .cake-btn:hover { background: var(--green-dark); }
-
-  .prices {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
-    margin-bottom: 0.75rem;
-  }
-  .price {
-    background: var(--green-light);
-    color: var(--green);
-    border-radius: 6px;
-    padding: 3px 9px;
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-  .price.gold { background: #fff8e6; color: #9a6800; }
-
-  /* WEDDING */
-  .wedding-card {
-    background: var(--green);
-    color: white;
-    border-radius: var(--radius);
-    padding: 1.5rem;
-  }
-  .wedding-card h4 {
-    font-size: 1.1rem;
-    font-weight: 300;
-    color: var(--gold);
-    margin-bottom: 0.3rem;
-    letter-spacing: 1px;
-  }
-  .wedding-card p { font-size: 0.78rem; opacity: 0.65; margin-bottom: 1rem; }
-  .tier-row {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid rgba(255,255,255,0.13);
-    padding: 0.5rem 0;
-    font-size: 0.82rem;
-  }
-  .tier-row .tn { color: rgba(255,255,255,0.72); }
-  .tier-row .tp { font-weight: 700; color: var(--gold); }
-
-  .note {
-    font-size: 0.78rem;
-    font-style: italic;
-    color: var(--muted);
-    margin-top: 1.5rem;
-    padding: 1rem;
-    border-left: 3px solid var(--green-light);
-  }
-
-  footer {
-    background: var(--green-dark);
-    color: rgba(255,255,255,0.65);
-    text-align: center;
-    padding: 2rem;
-    font-size: 0.82rem;
-  }
-  footer strong { color: white; font-size: 1.3rem; display: block; margin-bottom: 0.3rem; }
+#editbar{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#1d1d1f;color:#fff;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;box-shadow:0 -4px 20px rgba(0,0,0,.25);font-size:.8rem}
+#editbar button{background:#333;color:#fff;border:1px solid #444;border-radius:9px;padding:7px 11px;cursor:pointer;font-size:.78rem}
+#editbar button:hover{background:#444}
+#editbar button.pri{background:var(--gold);border-color:var(--gold);color:#1d1d1f;font-weight:700}
+#editbar .st{opacity:.75;margin-right:6px}
+#editbar .st.dirty{color:#ffcf70;opacity:1}
+#editToggle{position:fixed;right:14px;bottom:14px;z-index:10000;background:var(--gold);color:#1d1d1f;border:none;border-radius:30px;padding:10px 16px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
+.dlg{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:6vh 12px}
+.dlg-box{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:460px;font-size:.88rem;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.dlg-box h3{margin-bottom:12px;color:var(--green-dark)}
+.dlg-box label{display:block;font-size:.75rem;font-weight:700;color:#555;margin:10px 0 4px}
+.dlg-box input[type=text],.dlg-box input[type=password],.dlg-box input:not([type]){width:100%;padding:9px 10px;border:1px solid #ccc;border-radius:9px;font-size:.88rem}
+.dlg-box .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dlg-box .hint{font-size:.72rem;color:#888;margin-top:4px;line-height:1.45}
+.dlg-box hr{border:none;border-top:1px solid #eee;margin:16px 0 6px}
+.dlg-prev{background:#f3f3f3;border-radius:12px;height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+.dlg-prev img{max-width:100%;max-height:100%;object-fit:contain}
+.dlg-act{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid #ccc;background:#fff;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:.82rem}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.btn.warn{color:#c0392b;border-color:#e6b0aa}
+.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.colors div{display:flex;align-items:center;gap:6px;font-size:.75rem}
+.colors input{width:38px;height:30px;border:none;padding:0;background:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:10px 16px;border-radius:10px;z-index:10002;font-size:.82rem;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
+<header class="hero" id="hero"></header>
+<nav><div class="nav-inner" id="nav"></div></nav>
+<main id="main"></main>
+<footer id="footer"></footer>
+<div id="orderModal" class="modal"></div>
 
-<header class="hero-header">
-
-  <!-- Background slider -->
-  <div class="slider">
-    <div class="slide active"></div>
-    <div class="slide"></div>
-    <div class="slide"></div>
-    <div class="slide"></div>
-    <div class="slide"></div>
-  </div>
-
-  <div class="overlay">
-    <img src="logo.png" alt="Logo" class="logo">
-    <p class="tagline">"Амт бол Аз жаргал"</p>
-    <div class="contact-pill">
-      📞 Захиалга өгөх <strong>7000-0004</strong>
-    </div>
-  </div>
-
-</header>
-
-<nav>
-  <div class="nav-inner">
-    <button class="nav-tab active" onclick="show('elite',this)">Элит бялуу</button>
-    <button class="nav-tab" onclick="show('classic',this)">Амтлаг бялуу</button>
-    <button class="nav-tab" onclick="show('slices',this)">Зүсмэл</button>
-    <button class="nav-tab" onclick="show('custom',this)">Захиалгын бялуу</button>
-    <button class="nav-tab" onclick="show('bakery',this)">Бэйкери</button>
-    <button class="nav-tab" onclick="show('savory',this)">Махан бүтээгдэхүүн</button>
-  </div>
-</nav>
-
-<main>
-
-<!-- ELITE -->
-<section id="elite" class="section active">
-  <div class="section-header">
-    <h2>Элит бялуу <em>Elite Cakes</em></h2>
-    <p>Онцгой тохиолдолд зориулсан premium бялуунууд</p>
-  </div>
-  <div class="grid">
-
-    <div class="cake-card">
-      <div class="cake-img-wrap"><img src="images\alag.png" alt="Алаг бялуу"></div>
-      <div class="cake-body">
-        <div class="cake-name">Алаг бялуу</div>
-        <div class="cake-name-mn"></div>
-        <div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоклад, желатин</div>
-        <div class="prices"><span class="price">8" — 52,900₮</span></div>
-      </div>
-    </div>
-
-    <div class="cake-card">
-      <div class="cake-img-wrap"><img src="images\aarts.png" alt="Аарцтай бялуу"></div>
-      <div class="cake-body">
-        <div class="cake-name">Аарцтай бялуу</div>
-        <div class="cake-name-mn"></div>
-        <div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, сир амтлаг крем, ванила сахар</div>
-        <div class="prices"><span class="price">8" — 42,900₮</span><span class="price">9" — 48,900₮</span></div>
-      </div>
-    </div>
-
-    <div class="cake-card">
-      <div class="cake-img-wrap"><img src="images\3d.png" alt="3D бялуу"></div>
-      <div class="cake-body">
-        <div class="cake-name">3D бялуу</div>
-        <div class="cake-name-mn">3D Cake</div>
-        <div class="cake-ing">Гурил, сахар, өндөг, сүү, амтлаг крем, гүзээлзгэний чанамал, ананасны чанамал, желатин</div>
-        <div class="prices"><span class="price">8" — 52,900₮</span></div>
-      </div>
-    </div>
-
-    <div class="cake-card">
-      <div class="cake-img-wrap"><img src="images\cherry.png" alt="Черри бялуу"></div>
-      <div class="cake-body">
-        <div class="cake-name">Черри бялуу</div>
-        <div class="cake-name-mn">Cherry Cake</div>
-        <div class="cake-ing">Гурил, сахар, өндөг, амтлаг крем, шоколад, черри жимс</div>
-        <div class="prices"><span class="price">8" — 46,000₮</span><span class="price">9" — 48,900₮</span></div>
-      </div>
-    </div>
-
-    <div class="cake-card">
-      <div class="cake-img-wrap"><img src="images\elit.png" alt="Элит бялуу"></div>
-      <div class="cake-body">
-        <div class="cake-name">Элит бялуу</div>
-        <div class="cake-name-mn">Elite Cake</div>
-        <div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоклад, желатин</div>
-        <div class="prices"><span class="price">8" — 51,000₮</span><span class="price">9" — 57,000₮</span><span class="price">10" — 56,000₮</span></div>
-      </div>
-    </div>
-
-    <div class="cake-card">
-      <div class="cake-img-wrap"><img src="images\shokomuss.png" alt="Шоколадтай мусс"></div>
-      <div class="cake-body">
-        <div class="cake-name">Шоколадтай мусс</div>
-        <div class="cake-name-mn">Chocolate Mousse</div>
-        <div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоклад, желатин</div>
-        <div class="prices"><span class="price">8" — 42,900₮</span><span class="price">9" — 48,900₮</span></div>
-      </div>
-    </div>
-
-    <div class="cake-card">
-      <div class="cake-img-wrap"><img src="images\american.png" alt="Американ бялуу"></div>
-      <div class="cake-body">
-        <div class="cake-name">Американ бялуу</div>
-        <div class="cake-name-mn">American Cake</div>
-        <div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, сир амтлаг крем, ванила сахар, крем чанамал шоколад</div>
-        <div class="prices"><span class="price">8" — 42,900₮</span><span class="price">9" — 48,900₮</span></div>
-      </div>
-    </div>
-
-    <div class="cake-card">
-      <div class="cake-img-wrap"><img src="images\col.png" alt="Коллекшин"></div>
-      <div class="cake-body">
-        <div class="cake-name">Коллекшин</div>
-        <div class="cake-name-mn">Party Collection</div>
-        <div class="cake-ing">Гурил, сахар, өндөг, амтлаг крем, шоколад, 3 төрлийн чанамал, ирис желатин, гялтагнуур</div>
-        <div class="prices"><span class="price gold">60,000₮</span></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CLASSIC -->
-<section id="classic" class="section">
-  <div class="section-header">
-    <h2>Амтлаг бялуу <em>Classic Cakes</em></h2>
-    <p>Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем</p>
-  </div>
-    <div class="price-grid">
-  <div>
-    <div class="size">7"</div>
-    <div class="price">35,000₮</div>
-    <div class="desc">Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем</div>
-  </div>
-
-  <div>
-    <div class="size">8"</div>
-    <div class="price">41,000₮</div>
-    <div class="desc">Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем</div>
-  </div>
-
-  <div>
-    <div class="size">9"</div>
-    <div class="price">47,000₮</div>
-    <div class="desc">Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем</div>
-  </div>
-
-  <div>
-    <div class="size">10"</div>
-    <div class="price">53,000₮</div>
-    <div class="desc">Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем</div>
-  </div>
-</div>
-<div class="grid">
-  <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a1.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 1</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-  </div>
-
-  <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a2.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 2</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-  </div>
-   <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a3.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 3</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-  </div>
-    <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a4.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 4</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-  </div>
-
-  <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a5.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 5</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-  </div>
-   <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a6.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 6</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-  </div>
-    <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a7.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 7</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-  </div>
-     <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a8.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 8</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-  </div>
-    <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a9.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 9</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-  </div>
-     <div class="cake-card">
-    <div class="cake-img-wrap">
-      <img src="images\a10.png" alt="">
-    </div>
-    <div class="cake-body">
-      <div class="cake-name">Загвар 10</div>
-      <div class="cake-ing">Гурил, элсэн чихэр, масло, амтлаг крем</div>
-    </div>
-
-</div>
-  </div>
-</section>
-
-<!-- SLICES -->
-<section id="slices" class="section">
-  <div class="section-header">
-    <h2>Зүсмэл <em>Cake Slices</em></h2>
-    <p>Нэг хүнд зориулсан хэсэг бялуу</p>
-  </div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\choko.png" alt=""></div><div class="cake-body"><div class="cake-name">Шоколадтай пай</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">4,800₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\pie1.png" alt=""></div><div class="cake-body"><div class="cake-name">Нэрстэй пай</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">4,800₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\aarts1.png" alt=""></div><div class="cake-body"><div class="cake-name">Аарцтай бялуу</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">6,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\muss.png" alt=""></div><div class="cake-body"><div class="cake-name">Шоко мусс</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">6,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\alag1.png" alt=""></div><div class="cake-body"><div class="cake-name">Алаг бялуу</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">6,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\muss1.png" alt=""></div><div class="cake-body"><div class="cake-name">Шоко чийз</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">6,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\cheese.png" alt=""></div><div class="cake-body"><div class="cake-name">Чийз</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">6,500₮</button></div></div>
-  </div>
-
-</section>
-
-<!-- CUSTOM -->
-<section id="custom" class="section">
-  <div class="section-header">
-    <h2>Захиалгын бялуу <em>Custom Orders</em></h2>
-    <p>Өөрийн хүссэн өнгө загвараар хийлгэх боломжтой</p>
-  </div>
-
-  <div class="cat"><h3>Дөрвөлжин бялуу</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\4ljin2.png" alt=""></div><div class="cake-body"><div class="cake-name">35×25 см</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><div class="prices"><span class="price gold">₮110,000</span></div><button class="cake-btn" onclick="openOrderModal()">Захиалах</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\4ljin.png" alt=""></div><div class="cake-body"><div class="cake-name">55×35 см</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><div class="prices"><span class="price gold">₮190,000</span></div><button class="cake-btn" onclick="openOrderModal()">Захиалах</button></div></div>
-  </div>
-
-  <div class="cat"><h3>Нэг давхар захиалгын бялуу</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\3threee.png" alt=""></div><div class="cake-body"><div class="cake-name">3 үе кекстэй</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий</div><div class="prices"><span class="price">№3 ₮45,000</span><span class="price">№4 ₮50,000</span><span class="price">№5 ₮55,000</span><span class="price">№6 ₮81,000</span></div><button class="cake-btn" onclick="openOrderModal()">Захиалах</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\4four.png" alt=""></div><div class="cake-body"><div class="cake-name">4 үе кекстэй</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий</div><div class="prices"><span class="price">№3 ₮50,000</span><span class="price">№4 ₮55,000</span><span class="price">№5 ₮60,000</span></div><button class="cake-btn" onclick="openOrderModal()">Захиалах</button></div></div>
-  </div>
-
-  <div class="cat"><h3>Давхар бялуу</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\gg1.png" alt=""></div><div class="cake-body"><div class="cake-name">2–5 давхар бялуу</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий · загвар болон чимэглэлээс хамааарч үнэ өөрчлөгдөх боломжтой</div><div class="prices"><span class="price">2 давхар 3 үе кекстэй ₮115,000</span><span class="price">2 давхар 4 үе кекстэй ₮130,000</span><span class="price">4 давхар 4 үе кекстэй ₮280,000</span><span class="price">5 давхар 4 үе кекстэй ₮490,000</span></div><button class="cake-btn" onclick="openOrderModal()">Захиалах</button></div></div>
-      <p class="note">* Өөрийн хүссэн өнгө загвараар хийлгэх боломжтой. Захиалга өгөх: 7000-0004</p>
-  </div>
-
-  <div class="cat"><h3>Хуримын бялуу</h3></div>
-  <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:1rem;">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\wedding.png" height="100px" width="200px" alt=""></div><div class="cake-body"><div class="cake-name">Хуримын бялуу</div><div class="cake-ing">Загвар болон чимэглэлээс хамааарч үнэ өөрчлөгдөх боломжтой</div><div class="prices"><span class="price"></span><span class="price"></span><span class="price"></span><span class="price"></span></div><button class="cake-btn" onclick="openOrderModal()">Захиалах</button></div></div>
-    <div class="wedding-card">
-      <h4>Хуримын бялуу — Wedding Cake</h4>
-      <p>Гурил, сахар, масло, өндөг, сүү, цөцгий · Загвар болон чимэглэлээс хамааарч үнэ өөрчлөгдөнө</p>
-      <div class="tier-row"><span class="tn">2 давхар / суурьтай</span><span class="tp">₮225,000</span></div>
-      <div class="tier-row"><span class="tn">3 давхар / суурьтай</span><span class="tp">₮280,000</span></div>
-      <div class="tier-row"><span class="tn">5 давхар / суурьтай</span><span class="tp">₮490,000</span></div>
-      <div class="tier-row"><span class="tn">7 давхар / суурьтай</span><span class="tp">₮790,000</span></div>
-      <div class="tier-row"><span class="tn">9 давхар / суурьтай</span><span class="tp">₮950,000</span></div>
-      <div class="tier-row"><span class="tn">Хуримын 10 давхар</span><span class="tp">₮1,800,000</span></div>
-    </div>
-  </div>
-  <p class="note">* Өөрийн хүссэн өнгө загвараар хийлгэх боломжтой. Захиалга өгөх: 7000-0004</p>
-</section>
-
-<!-- BAKERY -->
-<section id="bakery" class="section">
-  <div class="section-header">
-    <h2>Бэйкери <em>Bakery</em></h2>
-    <p>Рулет, дессэрт, тэргүүн, пирог — өдөр бүр шинэхэн</p>
-  </div>
-
-  <div class="cat"><h3>Рулет</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\rul3.png" alt=""></div><div class="cake-body"><div class="cake-name">Шоколадтай / Рэдвэлвет рулет</div><div class="cake-ing">Гурил, сахар, масло, өндөг, амтлаг крем</div><button class="cake-btn">4,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\rul1.png" alt=""></div><div class="cake-body"><div class="cake-name">Рулет сет</div><div class="cake-ing">Гурил, сахар, масло, өндөг, амтлаг крем</div><button class="cake-btn">9,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\rul2.png" alt=""></div><div class="cake-body"><div class="cake-name">Алаг рулет</div><div class="cake-ing">Гурил, сахар, масло, өндөг, амтлаг крем, жимсний чанамал</div><button class="cake-btn">6,700₮</button></div></div>
-  </div>
-
-  <div class="cat"><h3>Дессэрт</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\dessert1.png" alt=""></div><div class="cake-body"><div class="cake-name">Гүзээлзгэнэ дессэрт / Шоколадтай дессэрт</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">5,700₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\bento.png" alt=""></div><div class="cake-body"><div class="cake-name">Бенто бялуу</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">15,000₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\mini3.png" alt=""></div><div class="cake-body"><div class="cake-name">Иристэй мини</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">6,900₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\mini2.png" alt=""></div><div class="cake-body"><div class="cake-name">Шоколадтай мини</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">6,900₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\mini1.png" alt=""></div><div class="cake-body"><div class="cake-name">Жимстэй мини</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин</div><button class="cake-btn">6,900₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\durwuljin.png" alt=""></div><div class="cake-body"><div class="cake-name">Дөрвөлжин дессэрт</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, амтлаг крем, жимсний чанамал</div><button class="cake-btn">5,800₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\donat.png" alt=""></div><div class="cake-body"><div class="cake-name">Донат</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">1ш 3,900₮ / 3ш 8,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\keks.png" alt=""></div><div class="cake-body"><div class="cake-name">Шоколадтай кекс</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">7,700₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\choko1.png" alt=""></div><div class="cake-body"><div class="cake-name">Чокоболл</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">4,200₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\miniekler.png" alt=""></div><div class="cake-body"><div class="cake-name">Мини эклер</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">3,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\ekler.png" alt=""></div><div class="cake-body"><div class="cake-name">Эклер</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">6,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\tart.png" alt=""></div><div class="cake-body"><div class="cake-name">Тарт</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, жимсний чанамал, амтлаг крем</div><button class="cake-btn">4,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\tart1.png" alt=""></div><div class="cake-body"><div class="cake-name">Мини тарт</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, жимсний чанамал, амтлаг крем</div><button class="cake-btn">3,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\cupcake.png" alt=""></div><div class="cake-body"><div class="cake-name">Cupcake</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">1ш 3,500₮ / 2ш 7,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\jims1.png" alt=""></div><div class="cake-body"><div class="cake-name">Печень, жимстэй мини</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">7,900₮</button></div></div>
-  </div>
-
-  <div class="cat"><h3>Пирог</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\pirog1.png" alt=""></div><div class="cake-body"><div class="cake-name">Шанзтай пирог</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">4,600₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\pirog2.png" alt=""></div><div class="cake-body"><div class="cake-name">Аарцтай пирог</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">5,200₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\pirog3.png" alt=""></div><div class="cake-body"><div class="cake-name">Алимтай пирог</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">4,750₮</button></div></div>
-  </div>
-
-  <div class="cat"><h3>Тэргүүн — Pastries</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\terguun6.png" alt=""></div><div class="cake-body"><div class="cake-name">Үзэмтэй тэргүүн</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">3,800₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\terguun4.png" alt=""></div><div class="cake-body"><div class="cake-name">Мушгиа тэргүүн</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">6,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\terguun5.png" alt=""></div><div class="cake-body"><div class="cake-name">Хос тэргүүн</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">4,200₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\terguun1.png" alt=""></div><div class="cake-body"><div class="cake-name">Ананастай тэргүүн</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">4,800₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="terguun22.png" alt=""></div><div class="cake-body"><div class="cake-name">Шанзтай тэргүүн</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">4,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\terguun3.png" alt=""></div><div class="cake-body"><div class="cake-name">Персиктэй тэргүүн</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">4,800₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\terguun7.png" alt=""></div><div class="cake-body"><div class="cake-name">Кроссант</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">4,200₮</button></div></div>
-  </div>
-  <div class="cat"><h3>Талх & Еэвэн</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\bor.png" alt=""></div><div class="cake-body"><div class="cake-name">Бор еэвэн</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">5,200₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\talh.png" alt=""></div><div class="cake-body"><div class="cake-name">Швед талх</div><div class="cake-ing">Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад</div><button class="cake-btn">5,700₮</button></div></div>
-  </div>
-</section>
-
-<!-- SAVORY -->
-<section id="savory" class="section">
-  <div class="section-header">
-    <h2>Махан бүтээгдэхүүн <em>Savory</em></h2>
-    <p>Мини пицца, бургер, сэндвич, тэргүүнтэй махан бүтээгдэхүүн</p>
-  </div>
-
-  <div class="cat"><h3>Тэргүүнтэй махан бүтээгдэхүүн</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\zaidas.png" alt=""></div><div class="cake-body"><div class="cake-name">Зайдастай тэргүүн</div><div class="cake-ing">Гурил, масло, өндөг, сүү, цөцгий, зайдас, давс</div><button class="cake-btn">6,200₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\undugter.png" alt=""></div><div class="cake-body"><div class="cake-name">Өндөг, хиамтай тэргүүн</div><div class="cake-ing">Дугуй тэргүүн, хиам, шарсан өндөг,
-майонез, сыр, улаан лооль, салат навч,
-давс</div><button class="cake-btn">8,300₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\tahia.png" alt=""></div><div class="cake-body"><div class="cake-name">Тахиан мах BBQ тэргүүн</div><div class="cake-ing">Дугуй тэргүүн, тахиан мах, bbq соус,
-майонез, сыр, улаан лооль, салат навч,
-давсд</div><button class="cake-btn">7,500₮</button></div></div>
-  </div>
-
-  <div class="cat"><h3>Мини пицца</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\pizza3.png" alt=""></div><div class="cake-body"><div class="cake-name">Хавай мини пицца</div><div class="cake-ing">Зуурмаг, улаан лооль соус, бяслаг, хиам, ананас</div><div class="prices"><span class="price">₮6,500</span></div><button class="cake-btn">6,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\pizza1.png" alt=""></div><div class="cake-body"><div class="cake-name">Зайдсан мини пицца</div><div class="cake-ing">Зуурмаг, улаан лооль соус, бяслаг, зайдас, хүнсний ногоо</div><div class="prices"><span class="price">₮6,500</span></div><button class="cake-btn">6,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\pizza2.png" alt=""></div><div class="cake-body"><div class="cake-name">Дэлбээт мини пицца</div><div class="cake-ing">Зуурмаг, бяслаг, зайдас — цэцгэн хэлбэртэй</div><div class="prices"><span class="price">₮5,500</span></div><button class="cake-btn">5,500₮</button></div></div>
-  </div>
-
-  <div class="cat"><h3>Бургер & Сэндвич</h3></div>
-  <div class="grid">
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\burger.png" alt=""></div><div class="cake-body"><div class="cake-name">Чезбургер</div><div class="cake-ing">Талх, үхрийн мах, бяслаг, нимгэн навч, улаан лооль</div><button class="cake-btn">7,500₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\miniburger.png" alt=""></div><div class="cake-body"><div class="cake-name">Мини бургер сет (3ш)</div><div class="cake-ing">Талх, үхрийн мах, бяслаг, нимгэн навч, улаан лооль</div><button class="cake-btn">8,000₮</button></div></div>
-    <div class="cake-card"><div class="cake-img-wrap"><img src="images\sandwich.png" alt=""></div><div class="cake-body"><div class="cake-name">Сэндвич</div><div class="cake-ing">Tалх, хиам, огурцы, бяслаг</div><button class="cake-btn">6,800₮</button></div></div>
-  </div>
-</section>
-<!-- Захиалгын самбар -->
-<div id="orderModal" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeOrderModal()">&times;</span>
-
-    <h2>Захиалга өгөх</h2>
-
-    <p>
-      Та <strong>7000-0004</strong> утсаар болон
-      <strong>FB чатаар</strong> захиалга өгөх боломжтой.
-    </p>
-
-    <div class="modal-buttons">
-      <a href="tel:70000004" class="call-btn">📞 Залгах</a>
-
-      <a href="https://www.facebook.com/batbaigal/"
-         target="_blank"
-         class="fb-btn">
-         💬 FB Чат
-      </a>
-    </div>
-  </div>
-</div>
-</main>
-
-<footer>
-  <strong>Захиалгын утас: 7000-0004</strong>
-  Facebook: Batbaigali Bakery<br>
-  1996 - 2026<br>
-  Улаанбаатар хот
-</footer>
-
+<script id="site-data" type="application/json">{"site":{"title":"БатБайгаль Cakery — Menu","logo":"logo.png","tagline":"\"Амт бол Аз жаргал\"","phoneLabel":"📞 Захиалга өгөх","phone":"7000-0004","tel":"70000004","fb":"https://www.facebook.com/batbaigal/","banners":["images/banner.jpg","images/banner1.jpg","images/banner5.jpg","images/banner4.jpg","images/banner6.jpg"],"colors":{"green":"#1a5c38","greenDark":"#0f3d25","gold":"#e8a020","bg":"#f4f6f4","pill":"#20522a"},"cdn":"https://cdn.jsdelivr.net/gh/tsetsegjargalulambayar792-byte/batbaigali@main/"},"modal":{"title":"Захиалга өгөх","text":"Та 7000-0004 утсаар болон FB чатаар захиалга өгөх боломжтой.","call":"📞 Залгах","fbBtn":"💬 FB Чат"},"footer":{"title":"Захиалгын утас: 7000-0004","lines":["Facebook: Batbaigali Bakery","1996 - 2026","Улаанбаатар хот"]},"sections":[{"id":"elite","tab":"Элит бялуу","title":"Элит бялуу","subtitle":"Elite Cakes","desc":"Онцгой тохиолдолд зориулсан premium бялуунууд","blocks":[{"type":"grid","items":[{"img":"images/alag.png","name":"Алаг бялуу","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоклад, желатин","prices":[{"t":"8\" — 52,900₮","gold":false}],"btn":"","order":false},{"img":"images/aarts.png","name":"Аарцтай бялуу","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, сир амтлаг крем, ванила сахар","prices":[{"t":"8\" — 42,900₮","gold":false},{"t":"9\" — 48,900₮","gold":false}],"btn":"","order":false},{"img":"images/3d.png","name":"3D бялуу","sub":"3D Cake","ing":"Гурил, сахар, өндөг, сүү, амтлаг крем, гүзээлзгэний чанамал, ананасны чанамал, желатин","prices":[{"t":"8\" — 52,900₮","gold":false}],"btn":"","order":false},{"img":"images/cherry.png","name":"Черри бялуу","sub":"Cherry Cake","ing":"Гурил, сахар, өндөг, амтлаг крем, шоколад, черри жимс","prices":[{"t":"8\" — 46,000₮","gold":false},{"t":"9\" — 48,900₮","gold":false}],"btn":"","order":false},{"img":"images/elit.png","name":"Элит бялуу","sub":"Elite Cake","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоклад, желатин","prices":[{"t":"8\" — 51,000₮","gold":false},{"t":"9\" — 57,000₮","gold":false},{"t":"10\" — 56,000₮","gold":false}],"btn":"","order":false},{"img":"images/shokomuss.png","name":"Шоколадтай мусс","sub":"Chocolate Mousse","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоклад, желатин","prices":[{"t":"8\" — 42,900₮","gold":false},{"t":"9\" — 48,900₮","gold":false}],"btn":"","order":false},{"img":"images/american.png","name":"Американ бялуу","sub":"American Cake","ing":"Гурил, сахар, масло, өндөг, сүү, сир амтлаг крем, ванила сахар, крем чанамал шоколад","prices":[{"t":"8\" — 42,900₮","gold":false},{"t":"9\" — 48,900₮","gold":false}],"btn":"","order":false},{"img":"images/col.png","name":"Коллекшин","sub":"Party Collection","ing":"Гурил, сахар, өндөг, амтлаг крем, шоколад, 3 төрлийн чанамал, ирис желатин, гялтагнуур","prices":[{"t":"60,000₮","gold":true}],"btn":"","order":false}]}]},{"id":"classic","tab":"Амтлаг бялуу","title":"Амтлаг бялуу","subtitle":"Classic Cakes","desc":"Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем","blocks":[{"type":"sizes","items":[{"size":"7\"","price":"35,000₮","desc":"Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем"},{"size":"8\"","price":"41,000₮","desc":"Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем"},{"size":"9\"","price":"47,000₮","desc":"Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем"},{"size":"10\"","price":"53,000₮","desc":"Гурил /БГО55/, Элсэн чихэр, масло, амтлаг крем"}]},{"type":"grid","items":[{"img":"images/a1.png","name":"Загвар 1","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false},{"img":"images/a2.png","name":"Загвар 2","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false},{"img":"images/a3.png","name":"Загвар 3","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false},{"img":"images/a4.png","name":"Загвар 4","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false},{"img":"images/a5.png","name":"Загвар 5","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false},{"img":"images/a6.png","name":"Загвар 6","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false},{"img":"images/a7.png","name":"Загвар 7","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false},{"img":"images/a8.png","name":"Загвар 8","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false},{"img":"images/a9.png","name":"Загвар 9","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false},{"img":"images/a10.png","name":"Загвар 10","sub":"","ing":"Гурил, элсэн чихэр, масло, амтлаг крем","prices":[],"btn":"","order":false}]}]},{"id":"slices","tab":"Зүсмэл","title":"Зүсмэл","subtitle":"Cake Slices","desc":"Нэг хүнд зориулсан хэсэг бялуу","blocks":[{"type":"grid","items":[{"img":"images/choko.png","name":"Шоколадтай пай","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"4,800₮","order":false},{"img":"images/pie1.png","name":"Нэрстэй пай","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"4,800₮","order":false},{"img":"images/aarts1.png","name":"Аарцтай бялуу","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"6,500₮","order":false},{"img":"images/muss.png","name":"Шоко мусс","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"6,500₮","order":false},{"img":"images/alag1.png","name":"Алаг бялуу","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"6,500₮","order":false},{"img":"images/muss1.png","name":"Шоко чийз","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"6,500₮","order":false},{"img":"images/cheese.png","name":"Чийз","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"6,500₮","order":false}]}]},{"id":"custom","tab":"Захиалгын бялуу","title":"Захиалгын бялуу","subtitle":"Custom Orders","desc":"Өөрийн хүссэн өнгө загвараар хийлгэх боломжтой","blocks":[{"type":"cat","title":"Дөрвөлжин бялуу"},{"type":"grid","items":[{"img":"images/4ljin2.png","name":"35×25 см","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[{"t":"₮110,000","gold":true}],"btn":"Захиалах","order":true},{"img":"images/4ljin.png","name":"55×35 см","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[{"t":"₮190,000","gold":true}],"btn":"Захиалах","order":true}]},{"type":"cat","title":"Нэг давхар захиалгын бялуу"},{"type":"grid","items":[{"img":"images/3threee.png","name":"3 үе кекстэй","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий","prices":[{"t":"№3 ₮45,000","gold":false},{"t":"№4 ₮50,000","gold":false},{"t":"№5 ₮55,000","gold":false},{"t":"№6 ₮81,000","gold":false}],"btn":"Захиалах","order":true},{"img":"images/4four.png","name":"4 үе кекстэй","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий","prices":[{"t":"№3 ₮50,000","gold":false},{"t":"№4 ₮55,000","gold":false},{"t":"№5 ₮60,000","gold":false}],"btn":"Захиалах","order":true}]},{"type":"cat","title":"Давхар бялуу"},{"type":"grid","items":[{"img":"images/gg1.png","name":"2–5 давхар бялуу","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий · загвар болон чимэглэлээс хамааарч үнэ өөрчлөгдөх боломжтой","prices":[{"t":"2 давхар 3 үе кекстэй ₮115,000","gold":false},{"t":"2 давхар 4 үе кекстэй ₮130,000","gold":false},{"t":"4 давхар 4 үе кекстэй ₮280,000","gold":false},{"t":"5 давхар 4 үе кекстэй ₮490,000","gold":false}],"btn":"Захиалах","order":true}]},{"type":"cat","title":"Хуримын бялуу"},{"type":"grid","items":[{"img":"images/wedding.png","name":"Хуримын бялуу","sub":"","ing":"Загвар болон чимэглэлээс хамааарч үнэ өөрчлөгдөх боломжтой","prices":[],"btn":"Захиалах","order":true},{"kind":"tiers","title":"Хуримын бялуу — Wedding Cake","text":"Гурил, сахар, масло, өндөг, сүү, цөцгий · Загвар болон чимэглэлээс хамааарч үнэ өөрчлөгдөнө","rows":[{"n":"2 давхар / суурьтай","p":"₮225,000"},{"n":"3 давхар / суурьтай","p":"₮280,000"},{"n":"5 давхар / суурьтай","p":"₮490,000"},{"n":"7 давхар / суурьтай","p":"₮790,000"},{"n":"9 давхар / суурьтай","p":"₮950,000"},{"n":"Хуримын 10 давхар","p":"₮1,800,000"}]}]},{"type":"note","text":"* Өөрийн хүссэн өнгө загвараар хийлгэх боломжтой. Захиалга өгөх: 7000-0004"}]},{"id":"bakery","tab":"Бэйкери","title":"Бэйкери","subtitle":"Bakery","desc":"Рулет, дессэрт, тэргүүн, пирог — өдөр бүр шинэхэн","blocks":[{"type":"cat","title":"Рулет"},{"type":"grid","items":[{"img":"images/rul3.png","name":"Шоколадтай / Рэдвэлвет рулет","sub":"","ing":"Гурил, сахар, масло, өндөг, амтлаг крем","prices":[],"btn":"4,500₮","order":false},{"img":"images/rul1.png","name":"Рулет сет","sub":"","ing":"Гурил, сахар, масло, өндөг, амтлаг крем","prices":[],"btn":"9,500₮","order":false},{"img":"images/rul2.png","name":"Алаг рулет","sub":"","ing":"Гурил, сахар, масло, өндөг, амтлаг крем, жимсний чанамал","prices":[],"btn":"6,700₮","order":false}]},{"type":"cat","title":"Дессэрт"},{"type":"grid","items":[{"img":"images/dessert1.png","name":"Гүзээлзгэнэ дессэрт / Шоколадтай дессэрт","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"5,700₮","order":false},{"img":"images/bento.png","name":"Бенто бялуу","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"15,000₮","order":false},{"img":"images/mini3.png","name":"Иристэй мини","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"6,900₮","order":false},{"img":"images/mini2.png","name":"Шоколадтай мини","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"6,900₮","order":false},{"img":"images/mini1.png","name":"Жимстэй мини","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад, желатин","prices":[],"btn":"6,900₮","order":false},{"img":"images/durwuljin.png","name":"Дөрвөлжин дессэрт","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, амтлаг крем, жимсний чанамал","prices":[],"btn":"5,800₮","order":false},{"img":"images/donat.png","name":"Донат","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"1ш 3,900₮ / 3ш 8,500₮","order":false},{"img":"images/keks.png","name":"Шоколадтай кекс","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"7,700₮","order":false},{"img":"images/choko1.png","name":"Чокоболл","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"4,200₮","order":false},{"img":"images/miniekler.png","name":"Мини эклер","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"3,500₮","order":false},{"img":"images/ekler.png","name":"Эклер","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"6,500₮","order":false},{"img":"images/tart.png","name":"Тарт","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, жимсний чанамал, амтлаг крем","prices":[],"btn":"4,500₮","order":false},{"img":"images/tart1.png","name":"Мини тарт","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, жимсний чанамал, амтлаг крем","prices":[],"btn":"3,500₮","order":false},{"img":"images/cupcake.png","name":"Cupcake","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"1ш 3,500₮ / 2ш 7,500₮","order":false},{"img":"images/jims1.png","name":"Печень, жимстэй мини","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"7,900₮","order":false}]},{"type":"cat","title":"Пирог"},{"type":"grid","items":[{"img":"images/pirog1.png","name":"Шанзтай пирог","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"4,600₮","order":false},{"img":"images/pirog2.png","name":"Аарцтай пирог","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"5,200₮","order":false},{"img":"images/pirog3.png","name":"Алимтай пирог","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"4,750₮","order":false}]},{"type":"cat","title":"Тэргүүн — Pastries"},{"type":"grid","items":[{"img":"images/terguun6.png","name":"Үзэмтэй тэргүүн","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"3,800₮","order":false},{"img":"images/terguun4.png","name":"Мушгиа тэргүүн","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"6,500₮","order":false},{"img":"images/terguun5.png","name":"Хос тэргүүн","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"4,200₮","order":false},{"img":"images/terguun1.png","name":"Ананастай тэргүүн","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"4,800₮","order":false},{"img":"terguun22.png","name":"Шанзтай тэргүүн","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"4,500₮","order":false},{"img":"images/terguun3.png","name":"Персиктэй тэргүүн","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"4,800₮","order":false},{"img":"images/terguun7.png","name":"Кроссант","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"4,200₮","order":false}]},{"type":"cat","title":"Талх & Еэвэн"},{"type":"grid","items":[{"img":"images/bor.png","name":"Бор еэвэн","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"5,200₮","order":false},{"img":"images/talh.png","name":"Швед талх","sub":"","ing":"Гурил, сахар, масло, өндөг, сүү, цөцгий, шоколад","prices":[],"btn":"5,700₮","order":false}]}]},{"id":"savory","tab":"Махан бүтээгдэхүүн","title":"Махан бүтээгдэхүүн","subtitle":"Savory","desc":"Мини пицца, бургер, сэндвич, тэргүүнтэй махан бүтээгдэхүүн","blocks":[{"type":"cat","title":"Тэргүүнтэй махан бүтээгдэхүүн"},{"type":"grid","items":[{"img":"images/zaidas.png","name":"Зайдастай тэргүүн","sub":"","ing":"Гурил, масло, өндөг, сүү, цөцгий, зайдас, давс","prices":[],"btn":"6,200₮","order":false},{"img":"images/undugter.png","name":"Өндөг, хиамтай тэргүүн","sub":"","ing":"Дугуй тэргүүн, хиам, шарсан өндөг, майонез, сыр, улаан лооль, салат навч, давс","prices":[],"btn":"8,300₮","order":false},{"img":"images/tahia.png","name":"Тахиан мах BBQ тэргүүн","sub":"","ing":"Дугуй тэргүүн, тахиан мах, bbq соус, майонез, сыр, улаан лооль, салат навч, давсд","prices":[],"btn":"7,500₮","order":false}]},{"type":"cat","title":"Мини пицца"},{"type":"grid","items":[{"img":"images/pizza3.png","name":"Хавай мини пицца","sub":"","ing":"Зуурмаг, улаан лооль соус, бяслаг, хиам, ананас","prices":[{"t":"₮6,500","gold":false}],"btn":"6,500₮","order":false},{"img":"images/pizza1.png","name":"Зайдсан мини пицца","sub":"","ing":"Зуурмаг, улаан лооль соус, бяслаг, зайдас, хүнсний ногоо","prices":[{"t":"₮6,500","gold":false}],"btn":"6,500₮","order":false},{"img":"images/pizza2.png","name":"Дэлбээт мини пицца","sub":"","ing":"Зуурмаг, бяслаг, зайдас — цэцгэн хэлбэртэй","prices":[{"t":"₮5,500","gold":false}],"btn":"5,500₮","order":false}]},{"type":"cat","title":"Бургер & Сэндвич"},{"type":"grid","items":[{"img":"images/burger.png","name":"Чезбургер","sub":"","ing":"Талх, үхрийн мах, бяслаг, нимгэн навч, улаан лооль","prices":[],"btn":"7,500₮","order":false},{"img":"images/miniburger.png","name":"Мини бургер сет (3ш)","sub":"","ing":"Талх, үхрийн мах, бяслаг, нимгэн навч, улаан лооль","prices":[],"btn":"8,000₮","order":false},{"img":"images/sandwich.png","name":"Сэндвич","sub":"","ing":"Tалх, хиам, огурцы, бяслаг","prices":[],"btn":"6,800₮","order":false}]}]}]}</script>
 <script>
-function show(id, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+(function(){
+'use strict';
+/* ---------- state ---------- */
+var CAPTURED = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+var PUBLISHED = JSON.parse(document.getElementById('site-data').textContent);
+var D = clone(PUBLISHED);
+var DRAFT_KEY = 'bb-site-draft-v1', GH_KEY = 'bb-github-v1';
+var EDIT = false, cur = 0, hist = [], dirty = false, saveT = null, slideT = null;
+var ON_GH = /github\.io$/.test(location.hostname);
+var PT = (function(){var d=document.createElement('div');try{d.contentEditable='plaintext-only';return d.contentEditable==='plaintext-only';}catch(e){return false;}})();
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true;}catch(e){return false;}}
+function $(s,r){return (r||document).querySelector(s);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function getP(p){return p.split('.').reduce(function(o,k){return o==null?o:o[k];},D);}
+function setP(p,v){var ks=p.split('.'),last=ks.pop(),o=ks.reduce(function(o,k){return o[k];},D);o[last]=v;}
+function toast(m,ms){var t=el('div','toast',m);document.body.appendChild(t);setTimeout(function(){t.remove();},ms||2600);}
+function mbtn(label,title,fn,cls){var b=el('button',cls||'',label);b.type='button';if(title)b.title=title;b.onclick=function(e){e.preventDefault();e.stopPropagation();fn(e);};return b;}
+
+/* editable text */
+function T(tag,path,cls,o){
+  o=o||{};var e=el(tag,cls);var v=getP(path);v=v==null?'':String(v);e.textContent=v;
+  if(EDIT){e.contentEditable=PT?'plaintext-only':'true';e.dataset.k=path;e.dataset.ph=o.ph||'бичих…';if(!o.multi)e.dataset.single='1';if(!v)e.classList.add('empty');}
+  else if(!v&&o.hide)e.style.display='none';
+  return e;
+}
+/* images with CDN fallback */
+function setSrc(i,src){
+  src=(src||'').replace(/\\/g,'/');i.onerror=null;i.classList.remove('noimg');
+  if(!src){i.removeAttribute('src');i.classList.add('noimg');return;}
+  if(/^(data:|https?:|blob:)/.test(src)){i.src=src;return;}
+  i.onerror=function(){i.onerror=function(){i.classList.add('noimg');};i.src=(D.site.cdn||'')+src.replace(/^\.?\//,'');};
+  i.src=src;
+}
+function img(src,alt,cls,path,maxW){
+  var i=el('img',cls);i.alt=alt||'';i.loading='lazy';setSrc(i,src);
+  if(EDIT&&path){i.dataset.img=path;i.title='Зураг солих';i.onclick=function(e){e.preventDefault();e.stopPropagation();imgDialog(path,maxW);};}
+  return i;
 }
 
-function openOrderModal() {
-    document.getElementById("orderModal").style.display = "block";
+/* ---------- history / save ---------- */
+function snap(){hist.push(JSON.stringify(D));if(hist.length>80)hist.shift();}
+function changed(){dirty=true;clearTimeout(saveT);saveT=setTimeout(saveDraft,500);status();}
+function saveDraft(){if(!ls(DRAFT_KEY,JSON.stringify(D)))toast('⚠ Ноорог хадгалах зай хүрэлцэхгүй байна (зураг их). "index.html татах"-аар хадгална уу.',4500);}
+function op(fn){snap();fn();changed();render();}
+function move(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;}
+function status(){var s=$('#editbar .st');if(!s)return;var same=JSON.stringify(D)===JSON.stringify(PUBLISHED);s.textContent=same?'✓ Нийтэлсэн хувилбартай адил':'● Нийтлээгүй өөрчлөлт байна';s.classList.toggle('dirty',!same);}
+
+/* ---------- render ---------- */
+function applyTheme(){var c=D.site.colors||{},r=document.documentElement.style;
+  r.setProperty('--green',c.green);r.setProperty('--green-dark',c.greenDark);r.setProperty('--gold',c.gold);r.setProperty('--bg',c.bg);r.setProperty('--pill',c.pill);}
+function render(){
+  if(cur>=D.sections.length)cur=Math.max(0,D.sections.length-1);
+  applyTheme();document.title=D.site.title||'';
+  document.body.classList.toggle('editing',EDIT);
+  renderHero();renderNav();renderMain();renderFooter();renderModal();renderEditUI();
+}
+function renderHero(){
+  var h=$('#hero');h.innerHTML='';var s=D.site;
+  var sl=el('div','slider');
+  (s.banners||[]).forEach(function(b,i){var d=el('div','slide'+(i===0?' on':''));d.appendChild(img(b,'',null));if(i>0)d.firstChild.loading='eager';sl.appendChild(d);});
+  h.appendChild(sl);
+  clearInterval(slideT);var n=(s.banners||[]).length,k=0;
+  if(n>1)slideT=setInterval(function(){var ss=sl.children;if(!ss.length)return;ss[k%ss.length].classList.remove('on');k=(k+1)%ss.length;ss[k].classList.add('on');},5000);
+  var ov=el('div','overlay');
+  ov.appendChild(img(s.logo,'Logo','logo','site.logo',900));
+  ov.appendChild(T('p','site.tagline','tagline',{ph:'Уриа үг',hide:1}));
+  var pill=el(EDIT?'div':'a','contact-pill');if(!EDIT)pill.href='tel:'+(s.tel||'');
+  pill.appendChild(T('span','site.phoneLabel','',{ph:'Текст'}));pill.appendChild(T('strong','site.phone','',{ph:'Утас'}));
+  ov.appendChild(pill);h.appendChild(ov);
+  if(EDIT){
+    var st=el('div','banner-strip');st.appendChild(el('span','lbl','Баннер:'));
+    (s.banners||[]).forEach(function(b,i){var w=el('div','bt');var t=img(b,'',null,'site.banners.'+i,1900);w.appendChild(t);
+      w.appendChild(mbtn('×','Устгах',function(){op(function(){s.banners.splice(i,1);});},'x'));st.appendChild(w);});
+    st.appendChild(mbtn('+ Баннер нэмэх','',function(){snap();s.banners.push('');imgDialog('site.banners.'+(s.banners.length-1),1900,true);},'mini'));
+    h.appendChild(st);
+  }
+}
+function renderNav(){
+  var n=$('#nav');n.innerHTML='';
+  D.sections.forEach(function(sc,i){var b=el('button','nav-tab'+(i===cur?' active':''),sc.tab||'(нэргүй)');b.type='button';
+    b.onclick=function(){cur=i;renderNav();renderMain();var top=$('nav').offsetTop;if(window.scrollY>top)window.scrollTo({top:top,behavior:'smooth'});};n.appendChild(b);});
+  if(EDIT)n.appendChild(mbtn('+ Цэс нэмэх','Шинэ цэс (таб) нэмэх',function(){op(function(){D.sections.push({id:'s'+Date.now(),tab:'Шинэ цэс',title:'Шинэ цэс',subtitle:'',desc:'',blocks:[{type:'grid',items:[]}]});cur=D.sections.length-1;});},'nav-tab nav-add'));
+}
+function renderMain(){
+  var m=$('#main');m.innerHTML='';var sc=D.sections[cur];if(!sc)return;var P='sections.'+cur;
+  var sec=el('section','section');
+  if(EDIT){var bar=el('div','sec-bar');bar.appendChild(el('span','lbl','Цэсний нэр:'));bar.appendChild(T('span',P+'.tab','',{ph:'Цэсний нэр'}));
+    var c=el('div','ctl');
+    c.appendChild(mbtn('◀ Зүүн','Цэсийг зүүн тийш',function(){op(function(){move(D.sections,cur,-1);cur=Math.max(0,cur-1);});}));
+    c.appendChild(mbtn('Баруун ▶','Цэсийг баруун тийш',function(){op(function(){if(cur<D.sections.length-1){move(D.sections,cur,1);cur++;}});}));
+    c.appendChild(mbtn('🗑 Цэс устгах','',function(){if(confirm('"'+sc.tab+'" цэсийг бүхэлд нь устгах уу?'))op(function(){D.sections.splice(cur,1);cur=Math.max(0,cur-1);});}));
+    bar.appendChild(c);sec.appendChild(bar);}
+  var hd=el('div','section-header');var h2=el('h2');h2.appendChild(T('span',P+'.title','',{ph:'Гарчиг'}));h2.appendChild(document.createTextNode(' '));
+  h2.appendChild(T('em',P+'.subtitle','',{ph:'Англи нэр',hide:1}));hd.appendChild(h2);hd.appendChild(T('p',P+'.desc','',{ph:'Тайлбар',hide:1,multi:1}));sec.appendChild(hd);
+  sc.blocks.forEach(function(b,bi){sec.appendChild(renderBlock(b,P+'.blocks.'+bi,sc.blocks,bi));});
+  if(EDIT){var ad=el('div','adders');ad.appendChild(el('b',null,'+ Хэсэг нэмэх:'));
+    [['Ангиллын гарчиг',{type:'cat',title:'Шинэ ангилал'}],['Бүтээгдэхүүний жагсаалт',{type:'grid',items:[newItem()]}],['Хэмжээ-үнийн хүснэгт',{type:'sizes',items:[{size:'8"',price:'0₮',desc:''}]}],['Тэмдэглэл',{type:'note',text:'* Тэмдэглэл'}]]
+    .forEach(function(a){ad.appendChild(mbtn(a[0],'',function(){op(function(){sc.blocks.push(clone(a[1]));});},'mini'));});sec.appendChild(ad);}
+  m.appendChild(sec);
+}
+function newItem(){return {img:'',name:'Шинэ бүтээгдэхүүн',sub:'',ing:'',prices:[],btn:'0₮',order:false};}
+function blockCtl(arr,i){var c=el('div','ctl block-ctl');
+  c.appendChild(mbtn('▲','Дээш',function(){op(function(){move(arr,i,-1);});}));
+  c.appendChild(mbtn('▼','Доош',function(){op(function(){move(arr,i,1);});}));
+  c.appendChild(mbtn('🗑 Хэсэг устгах','',function(){if(confirm('Энэ хэсгийг устгах уу?'))op(function(){arr.splice(i,1);});}));return c;}
+function renderBlock(b,P,arr,i){
+  var w=el('div','block');if(EDIT)w.appendChild(blockCtl(arr,i));
+  if(b.type==='cat'){var c=el('div','cat');c.appendChild(T('h3',P+'.title','',{ph:'Ангиллын нэр'}));w.appendChild(c);}
+  else if(b.type==='note'){w.appendChild(T('p',P+'.text','note',{ph:'Тэмдэглэл',multi:1}));}
+  else if(b.type==='sizes'){var g=el('div','price-grid');
+    b.items.forEach(function(it,k){var d=el('div');var q=P+'.items.'+k;d.appendChild(T('div',q+'.size','pg-size',{ph:'Хэмжээ'}));d.appendChild(T('div',q+'.price','pg-price',{ph:'Үнэ'}));d.appendChild(T('div',q+'.desc','pg-desc',{ph:'Тайлбар',hide:1,multi:1}));
+      if(EDIT){var c=el('div','ctl');c.style.marginTop='6px';c.appendChild(mbtn('◀','',function(){op(function(){move(b.items,k,-1);});}));c.appendChild(mbtn('▶','',function(){op(function(){move(b.items,k,1);});}));c.appendChild(mbtn('×','Устгах',function(){op(function(){b.items.splice(k,1);});}));d.appendChild(c);}
+      g.appendChild(d);});
+    if(EDIT){var a=el('div');a.style.cssText='display:flex;align-items:center;justify-content:center';a.appendChild(mbtn('+ Хэмжээ нэмэх','',function(){op(function(){b.items.push({size:'',price:'',desc:''});});},'mini'));g.appendChild(a);}
+    w.appendChild(g);}
+  else if(b.type==='grid'){var g=el('div','grid');
+    b.items.forEach(function(it,k){g.appendChild(it.kind==='tiers'?renderTiers(it,P+'.items.'+k,b.items,k):renderItem(it,P+'.items.'+k,b.items,k));});
+    if(EDIT){var a=el('div','add-card');a.appendChild(mbtn('+ Бүтээгдэхүүн','',function(){op(function(){b.items.push(newItem());});}));
+      a.appendChild(mbtn('+ Давхрын үнийн карт','',function(){op(function(){b.items.push({kind:'tiers',title:'Гарчиг',text:'',rows:[{n:'2 давхар',p:'₮0'}]});});},'sec'));g.appendChild(a);}
+    w.appendChild(g);}
+  return w;
+}
+function cardCtl(arr,k){var c=el('div','ctl card-ctl');
+  c.appendChild(mbtn('◀','Зүүн тийш',function(){op(function(){move(arr,k,-1);});}));
+  c.appendChild(mbtn('▶','Баруун тийш',function(){op(function(){move(arr,k,1);});}));
+  c.appendChild(mbtn('⧉','Хуулбарлах',function(){op(function(){arr.splice(k+1,0,clone(arr[k]));});}));
+  c.appendChild(mbtn('🗑','Устгах',function(){if(confirm('Устгах уу?'))op(function(){arr.splice(k,1);});}));return c;}
+function renderItem(it,P,arr,k){
+  var c=el('div','cake-card');if(EDIT)c.appendChild(cardCtl(arr,k));
+  var w=el('div','cake-img-wrap');w.appendChild(img(it.img,it.name,null,P+'.img',900));c.appendChild(w);
+  var b=el('div','cake-body');
+  b.appendChild(T('div',P+'.name','cake-name',{ph:'Нэр'}));
+  b.appendChild(T('div',P+'.sub','cake-name-mn',{ph:'Англи нэр',hide:1}));
+  b.appendChild(T('div',P+'.ing','cake-ing',{ph:'Орц / тайлбар',hide:1,multi:1}));
+  it.prices=it.prices||[];
+  if(it.prices.length||EDIT){var pr=el('div','prices');
+    it.prices.forEach(function(x,j){var ch=T('span',P+'.prices.'+j+'.t','chip'+(x.gold?' gold':''),{ph:'үнэ'});
+      if(EDIT){var cw=el('span','chipw');cw.appendChild(ch);cw.appendChild(mbtn('★','Алтан өнгө',function(){op(function(){x.gold=!x.gold;});},'mini'));cw.appendChild(mbtn('×','Устгах',function(){op(function(){it.prices.splice(j,1);});},'mini'));pr.appendChild(cw);}
+      else pr.appendChild(ch);});
+    if(EDIT)pr.appendChild(mbtn('+ үнэ','Үнийн шошго нэмэх',function(){op(function(){it.prices.push({t:'',gold:false});});},'mini'));
+    b.appendChild(pr);}
+  if(EDIT){b.appendChild(T('div',P+'.btn','cake-btn',{ph:'Товч (үнэ эсвэл "Захиалах")'}));
+    var o=el('div','ctl');o.style.marginTop='6px';o.appendChild(mbtn((it.order?'✓ ':'')+'Дарахад захиалгын цонх нээгдэнэ','',function(){op(function(){it.order=!it.order;});},it.order?'on':''));b.appendChild(o);}
+  else if(it.btn){var bt=el(it.order?'button':'div','cake-btn',it.btn);if(it.order){bt.type='button';bt.onclick=openModal;}b.appendChild(bt);}
+  c.appendChild(b);return c;
+}
+function renderTiers(it,P,arr,k){
+  var c=el('div','wedding-card');if(EDIT)c.appendChild(cardCtl(arr,k));
+  c.appendChild(T('h4',P+'.title','',{ph:'Гарчиг'}));c.appendChild(T('p',P+'.text','',{ph:'Тайлбар',hide:1,multi:1}));
+  it.rows.forEach(function(r,j){var row=el('div','tier-row');row.appendChild(T('span',P+'.rows.'+j+'.n','tn',{ph:'Нэр'}));var rt=el('span');rt.style.cssText='display:flex;gap:4px;align-items:center';rt.appendChild(T('span',P+'.rows.'+j+'.p','tp',{ph:'Үнэ'}));
+    if(EDIT){rt.appendChild(mbtn('▲','',function(){op(function(){move(it.rows,j,-1);});},'mini'));rt.appendChild(mbtn('×','Устгах',function(){op(function(){it.rows.splice(j,1);});},'mini'));}
+    row.appendChild(rt);c.appendChild(row);});
+  if(EDIT)c.appendChild(mbtn('+ Мөр нэмэх','',function(){op(function(){it.rows.push({n:'',p:''});});},'mini'));
+  return c;
+}
+function renderFooter(){var f=$('#footer');f.innerHTML='';f.appendChild(T('strong','footer.title','',{ph:'Гарчиг'}));
+  D.footer.lines.forEach(function(l,i){var d=el('div');d.appendChild(T('span','footer.lines.'+i,'',{ph:'мөр'}));
+    if(EDIT){d.appendChild(document.createTextNode(' '));d.appendChild(mbtn('×','Мөр устгах',function(){op(function(){D.footer.lines.splice(i,1);});},'mini'));}f.appendChild(d);});
+  if(EDIT){var a=mbtn('+ Мөр нэмэх','',function(){op(function(){D.footer.lines.push('');});},'mini');a.style.marginTop='8px';f.appendChild(a);}
+}
+function renderModal(){var m=$('#orderModal');var wasOpen=m.classList.contains('open');m.innerHTML='';var c=el('div','modal-content');
+  c.appendChild(mbtn('×','Хаах',closeModal,'close'));c.appendChild(T('h2','modal.title','',{ph:'Гарчиг'}));c.appendChild(T('p','modal.text','',{ph:'Текст',multi:1}));
+  var bs=el('div','modal-buttons');var a1=el(EDIT?'span':'a','call-btn');if(!EDIT)a1.href='tel:'+(D.site.tel||'');a1.appendChild(T('span','modal.call','',{ph:'Залгах'}));
+  var a2=el(EDIT?'span':'a','fb-btn');if(!EDIT){a2.href=D.site.fb||'#';a2.target='_blank';a2.rel='noopener';}a2.appendChild(T('span','modal.fbBtn','',{ph:'FB'}));
+  bs.appendChild(a1);bs.appendChild(a2);c.appendChild(bs);
+  if(EDIT){var h=el('p','',' Утасны дугаар болон Facebook холбоосыг ⚙ Тохиргоо хэсгээс солино.');h.style.cssText='font-size:.72rem;color:#999;margin:14px 0 0';c.appendChild(h);}
+  m.appendChild(c);if(wasOpen)m.classList.add('open');
+  m.onclick=function(e){if(e.target===m)closeModal();};}
+function openModal(){$('#orderModal').classList.add('open');}
+function closeModal(){$('#orderModal').classList.remove('open');}
+
+/* ---------- edit UI ---------- */
+function renderEditUI(){
+  var bar=$('#editbar'),tg=$('#editToggle');if(bar)bar.remove();if(tg)tg.remove();
+  if(!EDIT){if(!ON_GH){var t=mbtn('✏️ Засах','Сайтыг засах',enterEdit);t.id='editToggle';document.body.appendChild(t);}return;}
+  bar=el('div');bar.id='editbar';bar.appendChild(el('span','st'));
+  bar.appendChild(mbtn('↶ Буцаах','Сүүлийн өөрчлөлтийг буцаах',undo));
+  bar.appendChild(mbtn('🛒 Захиалгын цонх','Захиалгын цонхыг засах',openModal));
+  bar.appendChild(mbtn('⚙ Тохиргоо','',settingsDialog));
+  bar.appendChild(mbtn('⬇ index.html татах','Засварласан сайтыг файл болгон татах',exportHtml));
+  bar.appendChild(mbtn('🚀 Нийтлэх','GitHub руу шууд нийтлэх',publish,'pri'));
+  bar.appendChild(mbtn('👁 Харах','Засах горимоос гарах',exitEdit));
+  document.body.appendChild(bar);status();
+}
+function enterEdit(){var d=ls(DRAFT_KEY);if(d){try{D=JSON.parse(d);}catch(e){}}EDIT=true;render();
+  if(d&&JSON.stringify(D)!==JSON.stringify(PUBLISHED))toast('Өмнөх нийтлээгүй өөрчлөлтүүдийг сэргээлээ');}
+function exitEdit(){EDIT=false;closeModal();render();}
+function undo(){if(!hist.length){toast('Буцаах өөрчлөлт алга');return;}D=JSON.parse(hist.pop());changed();render();}
+
+function readText(n){var s='';n.childNodes.forEach(function(c){if(c.nodeType===3)s+=c.data;else if(c.nodeName==='BR')s+='\n';else if(c.nodeType===1){if(/^(DIV|P)$/.test(c.nodeName)&&s&&!/\n$/.test(s))s+='\n';s+=readText(c);}});return s;}
+document.addEventListener('focusin',function(e){if(e.target.dataset&&e.target.dataset.k)snap();});
+document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.k)return;var v=readText(t).replace(/\n$/,'');
+  setP(t.dataset.k,v);t.classList.toggle('empty',!v.trim());changed();
+  if(/\.tab$/.test(t.dataset.k))renderNav();});
+document.addEventListener('keydown',function(e){var t=e.target;if(t.dataset&&t.dataset.single&&e.key==='Enter'){e.preventDefault();t.blur();}
+  if(EDIT&&(e.ctrlKey||e.metaKey)&&e.key==='z'&&!(t.dataset&&t.dataset.k)){e.preventDefault();undo();}});
+document.addEventListener('paste',function(e){var t=e.target;if(!t.dataset||!t.dataset.k||PT)return;e.preventDefault();var s=(e.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,s);});
+
+function dialog(html,onReady){var d=el('div','dlg');var b=el('div','dlg-box');b.innerHTML=html;d.appendChild(b);document.body.appendChild(d);
+  d.addEventListener('click',function(e){if(e.target===d)d.remove();});if(onReady)onReady(b,function(){d.remove();});return d;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function imgDialog(path,maxW,isNew){
+  var curV=getP(path)||'';var pending=curV;
+  dialog('<h3>Зураг солих</h3><div class="dlg-prev"><img id="dPrev" alt=""></div>'+
+    '<label class="btn pri" style="display:inline-block">📁 Зураг сонгох<input type="file" accept="image/*" id="dFile" hidden></label>'+
+    '<label>Эсвэл зургийн зам / холбоос</label><input id="dUrl" placeholder="images/нэр.png эсвэл https://…">'+
+    '<div class="hint">Сонгосон зургийг автоматаар жижигрүүлнэ. "🚀 Нийтлэх" дарахад GitHub-ийн images/ хавтас руу хуулагдана.</div>'+
+    '<div class="dlg-act"><button class="btn warn" data-a="none">Зураггүй</button><button class="btn" data-a="cancel">Болих</button><button class="btn pri" data-a="ok">Хадгалах</button></div>',
+  function(b,close){var pv=$('#dPrev',b),u=$('#dUrl',b);setSrc(pv,curV);u.value=/^data:/.test(curV)?'(шинээр оруулсан зураг)':curV;
+    u.oninput=function(){pending=u.value.trim();setSrc(pv,pending);};
+    $('#dFile',b).onchange=function(){var f=this.files[0];if(!f)return;u.value='Боловсруулж байна…';compress(f,maxW||900,function(url){pending=url;setSrc(pv,url);u.value='(шинээр оруулсан зураг)';});};
+    b.querySelector('[data-a=cancel]').onclick=function(){if(isNew){hist.pop();getP(path.replace(/\.\d+$/,'')).pop();render();}close();};
+    b.querySelector('[data-a=none]').onclick=function(){if(isNew){b.querySelector('[data-a=cancel]').onclick();return;}op(function(){setP(path,'');});close();};
+    b.querySelector('[data-a=ok]').onclick=function(){if(!isNew)snap();setP(path,pending);changed();render();close();};});
+}
+function compress(file,maxW,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+  var s=Math.min(1,maxW/im.width),w=Math.round(im.width*s),h=Math.round(im.height*s);var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+  var out=cv.toDataURL('image/webp',0.85);if(out.indexOf('data:image/webp')!==0)out=/png/.test(file.type)?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',0.86);cb(out);};im.src=r.result;};r.readAsDataURL(file);}
+
+function ghCfg(){var c={};try{c=JSON.parse(ls(GH_KEY)||'{}');}catch(e){}
+  if(!c.owner&&ON_GH){c.owner=location.hostname.split('.')[0];c.repo=location.pathname.split('/').filter(Boolean)[0]||(c.owner+'.github.io');}
+  if(!c.owner){c.owner='tsetsegjargalulambayar792-byte';c.repo='batbaigali';}c.branch=c.branch||'main';return c;}
+function settingsDialog(){var s=D.site,c=s.colors,g=ghCfg();
+  var cols=[['green','Үндсэн ногоон'],['greenDark','Бараан ногоон'],['gold','Алтан'],['pill','Самбар/товч'],['bg','Арын өнгө']];
+  dialog('<h3>⚙ Тохиргоо</h3>'+
+    '<label>Хөтчийн таб дээрх нэр</label><input id="sTitle" value="'+esc(s.title)+'">'+
+    '<label>Залгах дугаар (зөвхөн тоо)</label><input id="sTel" value="'+esc(s.tel)+'">'+
+    '<label>Facebook холбоос</label><input id="sFb" value="'+esc(s.fb)+'">'+
+    '<label>Өнгө</label><div class="colors">'+cols.map(function(x){return '<div><input type="color" data-c="'+x[0]+'" value="'+esc(c[x[0]])+'">'+x[1]+'</div>';}).join('')+'</div>'+
+    '<hr><label>GitHub руу нийтлэх</label><div class="row"><input id="gOwner" placeholder="эзэмшигч" value="'+esc(g.owner)+'" style="flex:1"><input id="gRepo" placeholder="repo" value="'+esc(g.repo)+'" style="flex:1"><input id="gBranch" placeholder="branch" value="'+esc(g.branch)+'" style="width:80px"></div>'+
+    '<label>GitHub token</label><input id="gTok" type="password" placeholder="github_pat_…" value="'+esc(g.token||'')+'">'+
+    '<div class="hint">github.com → Settings → Developer settings → Fine-grained tokens → зөвхөн энэ repo-д <b>Contents: Read and write</b> эрх өгнө. Токен зөвхөн энэ төхөөрөмжийн хөтөчид хадгалагдана.</div>'+
+    '<hr><label>Нөөц файл</label><div class="row"><button class="btn" data-a="exp">⬇ data.json татах</button><label class="btn">⬆ data.json оруулах<input type="file" id="sImp" accept=".json,application/json" hidden></label><button class="btn warn" data-a="reset">↺ Нийтэлсэн хувилбар руу буцах</button></div>'+
+    '<div class="dlg-act"><button class="btn" data-a="cancel">Болих</button><button class="btn pri" data-a="ok">Хадгалах</button></div>',
+  function(b,close){
+    b.querySelectorAll('[data-c]').forEach(function(i){i.oninput=function(){c[i.dataset.c]=i.value;applyTheme();};});
+    b.querySelector('[data-a=cancel]').onclick=close;
+    b.querySelector('[data-a=exp]').onclick=function(){download('data.json',JSON.stringify(D,null,1),'application/json');};
+    $('#sImp',b).onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var n=JSON.parse(r.result);if(!n.sections)throw 0;snap();D=n;changed();render();close();toast('Оруулсан');}catch(e){alert('Файл буруу байна');}};r.readAsText(f);};
+    b.querySelector('[data-a=reset]').onclick=function(){if(confirm('Нийтлээгүй бүх өөрчлөлтийг устгаад нийтэлсэн хувилбар руу буцах уу?')){snap();D=clone(PUBLISHED);ls(DRAFT_KEY,null);render();close();}};
+    b.querySelector('[data-a=ok]').onclick=function(){snap();s.title=$('#sTitle',b).value;s.tel=$('#sTel',b).value.replace(/[^\d+]/g,'');s.fb=$('#sFb',b).value.trim();
+      ls(GH_KEY,JSON.stringify({owner:$('#gOwner',b).value.trim(),repo:$('#gRepo',b).value.trim(),branch:$('#gBranch',b).value.trim()||'main',token:$('#gTok',b).value.trim()}));
+      changed();render();close();};});
 }
 
-function closeOrderModal() {
-    document.getElementById("orderModal").style.display = "none";
+/* ---------- export / publish ---------- */
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);}
+function getSource(){return fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+  return (t.indexOf('id="site-data"')>-1&&t.indexOf('bb-site-draft-v1')>-1)?t:CAPTURED;}).catch(function(){return CAPTURED;});}
+function buildHtml(data){return getSource().then(function(src){var json=JSON.stringify(data,null,1).replace(/</g,'\\u003c');
+  return src.replace(/(<script id="site-data" type="application\/json">)[\s\S]*?(<\/script>)/,function(_,a,b){return a+json+b;});});}
+function exportHtml(){buildHtml(D).then(function(h){download('index.html',h,'text/html');toast('index.html татагдлаа — GitHub дээрх index.html-ийг үүгээр солино.',4000);});}
+function b64utf8(str){var bytes=new TextEncoder().encode(str),bin='';for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin);}
+function ghPut(g,path,b64,msg){var url='https://api.github.com/repos/'+g.owner+'/'+g.repo+'/contents/'+path;var H={Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json'};
+  return fetch(url+'?ref='+encodeURIComponent(g.branch),{headers:H,cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).then(function(j){
+    return fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:msg,content:b64,branch:g.branch,sha:j.sha})});}).then(function(r){
+    if(!r.ok)return r.json().then(function(e){throw new Error((r.status===401||r.status===403?'Токен буруу эсвэл эрх хүрэлцэхгүй. ':'')+(e.message||r.status));});return r.json();});}
+function publish(){var g=ghCfg();if(!g.token){toast('Эхлээд ⚙ Тохиргоо хэсэгт GitHub токеноо оруулна уу.',3500);settingsDialog();return;}
+  if(!confirm('Өөрчлөлтүүдийг '+g.owner+'/'+g.repo+' сайт руу нийтлэх үү?'))return;
+  var data=clone(D),jobs=[],n=0,stamp=Date.now().toString(36);
+  (function walk(o){Object.keys(o).forEach(function(k){var v=o[k];if(v&&typeof v==='object')walk(v);
+    else if(typeof v==='string'&&/^data:image\//.test(v)){var m=v.match(/^data:image\/(\w+);base64,(.*)$/);if(!m)return;var ext=m[1]==='jpeg'?'jpg':m[1];var p='images/up-'+stamp+'-'+(n++)+'.'+ext;jobs.push([p,m[2]]);o[k]=p;}});})(data);
+  var t=el('div','toast','Нийтэлж байна…');document.body.appendChild(t);
+  var chain=Promise.resolve();jobs.forEach(function(j,i){chain=chain.then(function(){t.textContent='Зураг хуулж байна '+(i+1)+'/'+jobs.length+'…';return ghPut(g,j[0],j[1],'Зураг нэмэв: '+j[0]);});});
+  chain.then(function(){t.textContent='Сайтыг шинэчилж байна…';return buildHtml(data);}).then(function(h){return ghPut(g,'index.html',b64utf8(h),'Сайтын агуулгыг шинэчлэв');})
+  .then(function(){t.remove();PUBLISHED=clone(data);ls(DRAFT_KEY,null);status();toast('✓ Нийтэллээ! 1–2 минутын дараа сайт дээр харагдана.',5000);})
+  .catch(function(e){t.remove();alert('Нийтэлж чадсангүй: '+e.message+'\n\nОронд нь "⬇ index.html татах" дарж GitHub дээр гараар солих боломжтой.');});
 }
 
-window.onclick = function(event) {
-    const modal = document.getElementById("orderModal");
-
-    if (event.target === modal) {
-        modal.style.display = "none";
-    }
-}
+/* ---------- start ---------- */
+(function(){var taps=0,tt;$('#footer').addEventListener('click',function(){if(EDIT)return;taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0;},1500);if(taps>=5){taps=0;enterEdit();}});})();
+if(/[?&#]edit\b/.test(location.search+location.hash)){EDIT=true;var d0=ls(DRAFT_KEY);if(d0){try{D=JSON.parse(d0);}catch(e){}}}
+render();
+})();
 </script>
 </body>
 </html>
