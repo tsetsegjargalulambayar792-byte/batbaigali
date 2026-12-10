@@ -165,6 +165,39 @@ img.noimg{background:repeating-linear-gradient(45deg,#eee,#eee 8px,#f7f7f7 8px,#
 .colors div{display:flex;align-items:center;gap:6px;font-size:.75rem}
 .colors input{width:38px;height:30px;border:none;padding:0;background:none}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:10px 16px;border-radius:10px;z-index:10002;font-size:.82rem;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+/* ===== ORDER / CART ===== */
+.cake-btn.buy{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:.55rem .75rem;cursor:pointer}
+.cake-btn.buy .bc{background:rgba(255,255,255,.18);border-radius:7px;padding:3px 8px;font-size:.66rem;white-space:nowrap}
+.cake-btn.buy:hover{background:var(--green-dark)}
+#cartBtn{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;background:var(--green-dark);color:#fff;border:2px solid var(--gold);border-radius:40px;padding:11px 20px;font-weight:700;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer;display:flex;gap:10px;align-items:center;white-space:nowrap}
+#cartBtn .cnt{background:var(--gold);color:#1d1d1f;border-radius:20px;padding:1px 8px;font-size:.78rem}
+.dlg-box label.opt,.opt{display:flex;align-items:center;gap:10px;border:1px solid #ddd;border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;font-size:.88rem}
+.opt input{accent-color:var(--green)}
+.opt b{margin-left:auto;color:var(--green)}
+.qty{display:inline-flex;align-items:center;border:1px solid #ccc;border-radius:10px;overflow:hidden}
+.qty button{width:36px;height:36px;border:none;background:#f3f3f3;font-size:1.1rem;cursor:pointer}
+.qty span{min-width:34px;text-align:center;font-weight:700}
+.crow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.crow img{width:46px;height:46px;object-fit:contain;flex:none}
+.crow .ci{flex:1;min-width:0;font-size:.84rem;line-height:1.35}
+.crow .ci small{color:#888;display:block}
+.crow .ct{font-weight:700;color:var(--green);font-size:.86rem;white-space:nowrap}
+.ctotal{display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;padding:12px 0 4px;color:var(--green-dark)}
+.dlg-box select,.dlg-box textarea,.dlg-box input[type=date],.dlg-box input[type=time],.dlg-box input[type=tel]{width:100%;padding:9px 10px;border:1px solid #ccc;border-radius:9px;font-size:16px;font-family:inherit;box-sizing:border-box}
+.sendrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.sendrow .btn{text-align:center;padding:12px 8px;font-weight:700;text-decoration:none}
+.btn.msg{background:#0084ff;border-color:#0084ff;color:#fff}
+.btn.sms{background:var(--green);border-color:var(--green);color:#fff}
+.btn.call{grid-column:1/-1;background:#fff;color:var(--green);border-color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+
+.paybox{background:#f6f1e3;border:1px solid #e3cf98;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:.86rem}
+.paybox .pr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #e3d3a6}
+.paybox .pr:last-child{border-bottom:none}
+.paybox .pr span{color:#777}
+.paybox .pr b{color:#1d1d1f;word-break:break-all;text-align:right}
+.cp{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:8px;padding:4px 9px;font-size:.74rem;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -688,6 +721,15 @@ img.noimg{background:repeating-linear-gradient(45deg,#eee,#eee 8px,#f7f7f7 8px,#
     {
      "type": "grid",
      "items": [
+      {
+       "img": "images/redvelvet.webp",
+       "name": "Red velvet",
+       "sub": "Улаан хилэн",
+       "ing": "Давсалсан цөцгийн амттай мусс бялуу · 4 хүний",
+       "prices": [],
+       "btn": "9,500₮",
+       "order": false
+      },
       {
        "img": "images/dessert1.png",
        "name": "Гүзээлзгэнэ дессэрт / Шоколадтай дессэрт",
@@ -1362,7 +1404,7 @@ function render(){
   if(cur>=D.sections.length)cur=Math.max(0,D.sections.length-1);
   applyTheme();document.title=D.site.title||'';
   document.body.classList.toggle('editing',EDIT);
-  renderHero();renderNav();renderMain();renderFooter();renderModal();renderEditUI();
+  renderHero();renderNav();renderMain();renderFooter();renderModal();renderEditUI();renderCart();
 }
 function renderHero(){
   var h=$('#hero');h.innerHTML='';var s=D.site;
@@ -1451,7 +1493,7 @@ function renderItem(it,P,arr,k){
     b.appendChild(pr);}
   if(EDIT){b.appendChild(T('div',P+'.btn','cake-btn',{ph:'Товч (үнэ эсвэл "Захиалах")'}));
     var o=el('div','ctl');o.style.marginTop='6px';o.appendChild(mbtn((it.order?'✓ ':'')+'Дарахад захиалгын цонх нээгдэнэ','',function(){op(function(){it.order=!it.order;});},it.order?'on':''));b.appendChild(o);}
-  else if(it.btn){var bt=el(it.order?'button':'div','cake-btn',it.btn);if(it.order){bt.type='button';bt.onclick=openModal;}b.appendChild(bt);}
+  else{var opts=itemOptions(it,P);if(D.site.orderOn!==false&&opts.length){var bt=el('button','cake-btn buy');bt.type='button';var lbl=(it.btn&&!it.order)?it.btn:(opts.length===1&&opts[0].p?fmt(opts[0].p):'Захиалах');bt.appendChild(el('span','bp',lbl));bt.appendChild(el('span','bc','+ Сагс'));bt.onclick=function(){addDialog(it,opts);};b.appendChild(bt);}else if(it.btn){var bt2=el(it.order?'button':'div','cake-btn',it.btn);if(it.order){bt2.type='button';bt2.onclick=openModal;}b.appendChild(bt2);}}
   c.appendChild(b);return c;
 }
 function renderTiers(it,P,arr,k){
@@ -1537,6 +1579,12 @@ function settingsDialog(){var s=D.site,c=s.colors,g=ghCfg();
     '<label>Хөтчийн таб дээрх нэр</label><input id="sTitle" value="'+esc(s.title)+'">'+
     '<label>Залгах дугаар (зөвхөн тоо)</label><input id="sTel" value="'+esc(s.tel)+'">'+
     '<label>Facebook холбоос</label><input id="sFb" value="'+esc(s.fb)+'">'+
+    '<label>Messenger (m.me/… эсвэл хуудасны нэр)</label><input id="sMsg" placeholder="хоосон бол Facebook холбоосоос авна" value="'+esc(s.messenger||'')+'">'+
+    '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sOrd"'+(s.orderOn===false?'':' checked')+'> Сайт дээр сагс, захиалга авах</label>'+
+    '<hr><label>💳 Дансаар төлөх (хоосон бол харагдахгүй)</label>'+
+    '<div class="row"><input id="pBank" placeholder="Банк (жишээ: Хаан банк)" value="'+esc((s.pay||{}).bank||'')+'" style="flex:1"><input id="pAc" placeholder="Дансны дугаар / IBAN" value="'+esc((s.pay||{}).acct||'')+'" style="flex:1"></div>'+
+    '<label>Хүлээн авагчийн нэр</label><input id="pHo" value="'+esc((s.pay||{}).holder||'')+'">'+
+    '<label>Тайлбар (заавал биш)</label><input id="pNo" placeholder="Шилжүүлсний дараа захиалгаа илгээнэ үү…" value="'+esc((s.pay||{}).note||'')+'">'+
     '<label>Өнгө</label><div class="colors">'+cols.map(function(x){return '<div><input type="color" data-c="'+x[0]+'" value="'+esc(c[x[0]])+'">'+x[1]+'</div>';}).join('')+'</div>'+
     '<hr><label>GitHub руу нийтлэх</label><div class="row"><input id="gOwner" placeholder="эзэмшигч" value="'+esc(g.owner)+'" style="flex:1"><input id="gRepo" placeholder="repo" value="'+esc(g.repo)+'" style="flex:1"><input id="gBranch" placeholder="branch" value="'+esc(g.branch)+'" style="width:80px"></div>'+
     '<label>GitHub token</label><input id="gTok" type="password" placeholder="github_pat_…" value="'+esc(g.token||'')+'">'+
@@ -1549,7 +1597,7 @@ function settingsDialog(){var s=D.site,c=s.colors,g=ghCfg();
     b.querySelector('[data-a=exp]').onclick=function(){download('data.json',JSON.stringify(D,null,1),'application/json');};
     $('#sImp',b).onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var n=JSON.parse(r.result);if(!n.sections)throw 0;snap();D=n;changed();render();close();toast('Оруулсан');}catch(e){alert('Файл буруу байна');}};r.readAsText(f);};
     b.querySelector('[data-a=reset]').onclick=function(){if(confirm('Нийтлээгүй бүх өөрчлөлтийг устгаад нийтэлсэн хувилбар руу буцах уу?')){snap();D=clone(PUBLISHED);ls(DRAFT_KEY,null);render();close();}};
-    b.querySelector('[data-a=ok]').onclick=function(){snap();s.title=$('#sTitle',b).value;s.tel=$('#sTel',b).value.replace(/[^\d+]/g,'');s.fb=$('#sFb',b).value.trim();
+    b.querySelector('[data-a=ok]').onclick=function(){snap();s.title=$('#sTitle',b).value;s.tel=$('#sTel',b).value.replace(/[^\d+]/g,'');s.fb=$('#sFb',b).value.trim();s.messenger=$('#sMsg',b).value.trim();s.orderOn=$('#sOrd',b).checked;s.pay={bank:$('#pBank',b).value.trim(),acct:$('#pAc',b).value.trim(),holder:$('#pHo',b).value.trim(),note:$('#pNo',b).value.trim()};
       ls(GH_KEY,JSON.stringify({owner:$('#gOwner',b).value.trim(),repo:$('#gRepo',b).value.trim(),branch:$('#gBranch',b).value.trim()||'main',token:$('#gTok',b).value.trim()}));
       changed();render();close();};});
 }
@@ -1595,6 +1643,92 @@ function publish(){var g=ghCfg();if(!g.token){tokenDialog(publish);return;}
   .then(function(){PUBLISHED=clone(data);D=clone(data);ls(DRAFT_KEY,null);status();waitLive(JSON.stringify(data,null,1).replace(/</g,'\\u003c'),t);})
   .catch(function(e){t.remove();alert('Нийтэлж чадсангүй: '+e.message+'\n\nОронд нь "⬇ index.html татах" дарж GitHub дээр гараар солих боломжтой.');});
 }
+
+
+/* ---------- order / cart ---------- */
+function payOn(){var p=D.site.pay;return !!(p&&String(p.acct||'').trim());}
+var OCODE='';function orderCode(){if(!OCODE){var c=ls('bb-ocode');OCODE=c||('BB'+Math.floor(1000+Math.random()*9000));ls('bb-ocode',OCODE);}return OCODE;}
+var CART_KEY='bb-cart-v1',FORM_KEY='bb-orderform-v1',cart=[];
+try{cart=JSON.parse(ls(CART_KEY)||'[]')||[];}catch(e){cart=[];}
+function saveCart(){ls(CART_KEY,JSON.stringify(cart));renderCart();}
+function money(t){var m=String(t||'').replace(/[\s,'.]/g,'').match(/\d{3,}/g);return m?parseInt(m[m.length-1],10):0;}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'₮';}
+function itemOptions(it,P){var o=[];
+  (it.prices||[]).forEach(function(x){var p=money(x.t);if(p)o.push({l:x.t,p:p});});
+  if(it.btn&&!it.order)String(it.btn).split('/').forEach(function(z){z=z.trim();var p=money(z);if(p)o.push({l:z,p:p});});
+  if(!o.length){var si=+String(P).split('.')[1];var sc=D.sections[si];(sc&&sc.blocks||[]).forEach(function(b){if(b.type==='sizes')b.items.forEach(function(z){var p=money(z.price);if(p)o.push({l:z.size,p:p});});});}
+  if(!o.length&&it.order)o.push({l:'Үнэ тохиролцоно',p:0});
+  return o;}
+function addDialog(it,opts){var sel=0,q=1;
+  var html='<h3>'+esc(it.name)+'</h3>'+(it.sub?'<div class="hint" style="margin-top:-8px">'+esc(it.sub)+'</div>':'')+
+    (opts.length>1?'<label>Сонголт</label>'+opts.map(function(o,i){return '<label class="opt"><input type="radio" name="op" value="'+i+'"'+(i===0?' checked':'')+'> <span>'+esc(o.l)+'</span>'+(o.p&&money(o.l)!==o.p?'<b>'+fmt(o.p)+'</b>':'')+'</label>';}).join(''):'<div style="font-weight:800;color:var(--green);font-size:1.1rem;margin:6px 0">'+(opts[0].p?fmt(opts[0].p):esc(opts[0].l))+'</div>')+
+    '<label>Тоо ширхэг</label><div class="qty"><button data-q="-1" aria-label="Хасах">−</button><span id="qv">1</span><button data-q="1" aria-label="Нэмэх">+</button></div>'+
+    '<div class="dlg-act"><button class="btn" data-a="cancel">Болих</button><button class="btn pri" data-a="ok">🛒 Сагсанд нэмэх</button></div>';
+  dialog(html,function(b,close){
+    b.querySelectorAll('input[name=op]').forEach(function(r){r.onchange=function(){sel=+r.value;};});
+    b.querySelectorAll('[data-q]').forEach(function(x){x.onclick=function(){q=Math.max(1,q+(+x.dataset.q));$('#qv',b).textContent=q;};});
+    b.querySelector('[data-a=cancel]').onclick=close;
+    b.querySelector('[data-a=ok]').onclick=function(){var o=opts[sel];var lab=(opts.length>1||!o.p)?o.l:'';
+      var ex=cart.filter(function(c){return c.n===it.name&&c.l===lab;})[0];
+      if(ex)ex.q+=q;else cart.push({n:it.name,l:lab,p:o.p,q:q,img:/^data:/.test(it.img||'')?'':(it.img||'')});
+      saveCart();close();toast('✓ Сагсанд нэмэгдлээ');};});}
+function cartTotal(){return cart.reduce(function(s,c){return s+c.p*c.q;},0);}
+function renderCart(){var b=$('#cartBtn');if(b)b.remove();if(EDIT||D.site.orderOn===false||!cart.length)return;
+  var n=cart.reduce(function(s,c){return s+c.q;},0);b=el('button');b.id='cartBtn';b.type='button';
+  b.appendChild(el('span',null,'🛒 Сагс'));b.appendChild(el('span','cnt',String(n)));var t=cartTotal();if(t)b.appendChild(el('span',null,fmt(t)));
+  b.onclick=cartDialog;document.body.appendChild(b);}
+function orderText(f){var L=['🎂 БатБайгаль — Захиалга',''];
+  cart.forEach(function(c,i){L.push((i+1)+'. '+c.n+(c.l?' ('+c.l+')':'')+' × '+c.q+(c.p?' = '+fmt(c.p*c.q):''));});
+  var t=cartTotal();L.push('');if(t)L.push('Нийт: '+fmt(t));
+  L.push('Нэр: '+f.name,'Утас: '+f.phone);
+  if(f.date||f.time)L.push('Авах хугацаа: '+[f.date,f.time].filter(Boolean).join(' '));
+  L.push(f.how==='deliver'?'Хүргэлтээр: '+(f.addr||''):'Очиж авна');
+  if(f.note)L.push('Тэмдэглэл: '+f.note);
+  L.push(f.pay==='bank'?'Төлбөр: дансаар шилжүүлсэн (код '+orderCode()+')':'Төлбөр: авахдаа төлнө');return L.join('\n');}
+function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);}catch(e){}
+  var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();return Promise.resolve();}
+function msgrUrl(){var m=(D.site.messenger||'').trim();if(m)return /^https?:/.test(m)?m:'https://m.me/'+m.replace(/^@/,'');
+  var seg=(D.site.fb||'').replace(/[?#].*$/,'').split('/').filter(Boolean).pop()||'';return 'https://m.me/'+seg;}
+function cartDialog(){var f={};try{f=JSON.parse(ls(FORM_KEY)||'{}');}catch(e){}
+  var rows=cart.map(function(c,i){return '<div class="crow">'+(c.img?'<img alt="" data-ci="'+i+'">':'')+'<div class="ci">'+esc(c.n)+(c.l?'<small>'+esc(c.l)+'</small>':'')+'</div><div class="qty"><button data-d="'+i+'" data-q="-1" aria-label="Хасах">−</button><span>'+c.q+'</span><button data-d="'+i+'" data-q="1" aria-label="Нэмэх">+</button></div><div class="ct">'+(c.p?fmt(c.p*c.q):'—')+'</div></div>';}).join('');
+  var t=cartTotal();
+  dialog('<h3>🛒 Таны захиалга</h3>'+rows+(t?'<div class="ctotal"><span>Нийт</span><span>'+fmt(t)+'</span></div>':'')+
+    '<label>Нэр *</label><input id="oN" value="'+esc(f.name||'')+'" autocomplete="name">'+
+    '<label>Утас *</label><input id="oP" type="tel" value="'+esc(f.phone||'')+'" autocomplete="tel">'+
+    '<div class="two"><div><label>Авах өдөр</label><input id="oD" type="date"></div><div><label>Цаг</label><input id="oT" type="time"></div></div>'+
+    '<label>Хэрхэн авах</label><select id="oH"><option value="pickup">Очиж авна</option><option value="deliver">Хүргүүлнэ</option></select>'+
+    '<div id="oAw" style="display:none"><label>Хүргэх хаяг</label><input id="oA" value="'+esc(f.addr||'')+'"></div>'+
+    '<label>Тэмдэглэл (бялуун дээрх бичиг, өнгө гэх мэт)</label><textarea id="oNo" rows="2"></textarea>'+
+    '<label>Төлбөр</label><select id="oPay">'+(payOn()?'<option value="bank">Дансаар шилжүүлнэ</option>':'')+'<option value="cash">Авахдаа бэлнээр / картаар</option></select>'+
+    (payOn()?'<div id="oPayBox" class="paybox">'+
+      '<div class="pr"><span>Банк</span><b>'+esc(D.site.pay.bank||'')+'</b></div>'+
+      '<div class="pr"><span>Дансны дугаар</span><b id="pAcct">'+esc(D.site.pay.acct)+'</b><button class="cp" data-cp="acct">Хуулах</button></div>'+
+      '<div class="pr"><span>Хүлээн авагч</span><b>'+esc(D.site.pay.holder||'')+'</b></div>'+
+      (t?'<div class="pr"><span>Дүн</span><b>'+fmt(t)+'</b><button class="cp" data-cp="amt">Хуулах</button></div>':'')+
+      '<div class="pr"><span>Гүйлгээний утга</span><b id="pRef">'+esc(orderCode())+'</b><button class="cp" data-cp="ref">Хуулах</button></div>'+
+      '<div class="hint" style="margin-top:8px">'+esc(D.site.pay.note||'Шилжүүлсний дараа доорх товчоор захиалгаа илгээнэ үү. Гүйлгээний утгад захиалгын кодоо заавал бичээрэй.')+'</div>'+
+    '</div>':'')+
+    '<div class="sendrow"><button class="btn msg" data-s="msg">💬 Messenger-ээр</button><button class="btn sms" data-s="sms">✉ SMS-ээр</button><a class="btn call" href="tel:'+esc(D.site.tel||'')+'">📞 Залгаж захиалах · '+esc(D.site.phone||'')+'</a></div>'+
+    '<div class="hint">Messenger сонгоход захиалгын текст автоматаар хуулагдана — нээгдсэн чат дээр буулгаад (Paste) илгээнэ үү.</div>'+
+    '<div class="dlg-act"><button class="btn warn" data-a="clear">Сагс хоослох</button><button class="btn" data-a="cancel">Хаах</button></div>',
+  function(b,close){
+    b.querySelectorAll('img[data-ci]').forEach(function(im){setSrc(im,cart[+im.dataset.ci].img);});
+    var pay=$('#oPay',b),pb=$('#oPayBox',b);if(pb){pay.onchange=function(){pb.style.display=pay.value==='bank'?'block':'none';};}
+    b.querySelectorAll('[data-cp]').forEach(function(x){x.onclick=function(){var k=x.dataset.cp;var v=k==='acct'?D.site.pay.acct:k==='amt'?String(cartTotal()):orderCode();copyText(String(v).replace(/\s/g,k==='ref'?' ':'')).then(function(){toast('✓ Хуулагдлаа');},function(){});};});
+    var h=$('#oH',b);h.value=f.how||'pickup';var aw=$('#oAw',b);aw.style.display=h.value==='deliver'?'block':'none';h.onchange=function(){aw.style.display=h.value==='deliver'?'block':'none';};
+    b.querySelectorAll('[data-d]').forEach(function(x){x.onclick=function(){var c=cart[+x.dataset.d];c.q+=(+x.dataset.q);if(c.q<1)cart.splice(+x.dataset.d,1);saveCart();close();if(cart.length)cartDialog();};});
+    b.querySelector('[data-a=cancel]').onclick=close;
+    b.querySelector('[data-a=clear]').onclick=function(){if(confirm('Сагсыг хоослох уу?')){cart=[];OCODE='';ls('bb-ocode',null);saveCart();close();}};
+    function form(){var v={pay:pay.value,name:$('#oN',b).value.trim(),phone:$('#oP',b).value.trim(),date:$('#oD',b).value,time:$('#oT',b).value,how:h.value,addr:$('#oA',b).value.trim(),note:$('#oNo',b).value.trim()};
+      ls(FORM_KEY,JSON.stringify({name:v.name,phone:v.phone,addr:v.addr,how:v.how}));
+      if(!v.name||!v.phone){toast('Нэр, утасны дугаараа бичнэ үү');return null;}
+      if(v.how==='deliver'&&!v.addr){toast('Хүргэх хаягаа бичнэ үү');return null;}return v;}
+    b.querySelector('[data-s=msg]').onclick=function(){var v=form();if(!v)return;var txt=orderText(v);
+      copyText(txt).then(function(){toast('✓ Захиалга хуулагдлаа — Messenger дээр буулгаад илгээнэ үү',5000);},function(){});
+      window.open(msgrUrl(),'_blank');};
+    b.querySelector('[data-s=sms]').onclick=function(){var v=form();if(!v)return;var txt=orderText(v);
+      location.href='sms:'+(D.site.tel||'')+'?&body='+encodeURIComponent(txt);};
+  });}
 
 /* ---------- start ---------- */
 (function(){var taps=0,tt;$('#footer').addEventListener('click',function(){if(EDIT)return;taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0;},1500);if(taps>=5){taps=0;enterEdit();}});})();
