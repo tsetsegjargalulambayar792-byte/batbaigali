@@ -102,7 +102,9 @@ footer strong{color:#fff;font-size:1.3rem;display:block;margin-bottom:.3rem}
 .editing div[data-k],.editing p[data-k],.editing h3[data-k],.editing h4[data-k]{display:block}
 .editing .cake-btn[data-k]{display:block}
 .editing [data-k]:hover{outline-color:rgba(232,160,32,.7)}
-.editing [data-k]:focus{outline:2px solid var(--gold);background:rgba(255,248,230,.25)}
+.editing [data-k]:focus{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 6px rgba(232,160,32,.18)}
+.editing .cake-btn[data-k]{color:#fff!important;background:var(--green)!important;caret-color:#fff}
+.editing .pg-size[data-k],.editing .pg-desc[data-k]{caret-color:#fff}
 .editing [data-k].empty::before{content:attr(data-ph);opacity:.45;font-style:italic}
 .editing .cake-card:hover{transform:none}
 .editing img[data-img]{cursor:pointer;outline:2px dashed transparent;border-radius:10px}
@@ -221,7 +223,7 @@ function changed(){dirty=true;clearTimeout(saveT);saveT=setTimeout(saveDraft,500
 function saveDraft(){if(!ls(DRAFT_KEY,JSON.stringify(D)))toast('⚠ Ноорог хадгалах зай хүрэлцэхгүй байна (зураг их). "index.html татах"-аар хадгална уу.',4500);}
 function op(fn){snap();fn();changed();render();}
 function move(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;}
-function status(){var s=$('#editbar .st');if(!s)return;var same=JSON.stringify(D)===JSON.stringify(PUBLISHED);s.textContent=same?'✓ Нийтэлсэн хувилбартай адил':'● Нийтлээгүй өөрчлөлт байна';s.classList.toggle('dirty',!same);}
+function status(){var s=$('#editbar .st');if(!s)return;var same=JSON.stringify(D)===JSON.stringify(PUBLISHED);s.textContent=same?'✓ Сайт дээрхтэй адил':'● Сайт руу гаргаагүй өөрчлөлт байна';s.classList.toggle('dirty',!same);}
 
 /* ---------- render ---------- */
 function applyTheme(){var c=D.site.colors||{},r=document.documentElement.style;
@@ -356,7 +358,7 @@ function renderEditUI(){
   bar.appendChild(mbtn('🛒 Захиалгын цонх','Захиалгын цонхыг засах',openModal));
   bar.appendChild(mbtn('⚙ Тохиргоо','',settingsDialog));
   bar.appendChild(mbtn('⬇ index.html татах','Засварласан сайтыг файл болгон татах',exportHtml));
-  bar.appendChild(mbtn('🚀 Нийтлэх','GitHub руу шууд нийтлэх',publish,'pri'));
+  bar.appendChild(mbtn('💾 Хадгалж нийтлэх','Өөрчлөлтийг сайт руу гаргах',publish,'pri'));
   bar.appendChild(mbtn('👁 Харах','Засах горимоос гарах',exitEdit));
   document.body.appendChild(bar);status();
 }
@@ -408,7 +410,7 @@ function settingsDialog(){var s=D.site,c=s.colors,g=ghCfg();
     '<label>Өнгө</label><div class="colors">'+cols.map(function(x){return '<div><input type="color" data-c="'+x[0]+'" value="'+esc(c[x[0]])+'">'+x[1]+'</div>';}).join('')+'</div>'+
     '<hr><label>GitHub руу нийтлэх</label><div class="row"><input id="gOwner" placeholder="эзэмшигч" value="'+esc(g.owner)+'" style="flex:1"><input id="gRepo" placeholder="repo" value="'+esc(g.repo)+'" style="flex:1"><input id="gBranch" placeholder="branch" value="'+esc(g.branch)+'" style="width:80px"></div>'+
     '<label>GitHub token</label><input id="gTok" type="password" placeholder="github_pat_…" value="'+esc(g.token||'')+'">'+
-    '<div class="hint">github.com → Settings → Developer settings → Fine-grained tokens → зөвхөн энэ repo-д <b>Contents: Read and write</b> эрх өгнө. Токен зөвхөн энэ төхөөрөмжийн хөтөчид хадгалагдана.</div>'+
+    '<div class="hint"><a target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo&description=batbaigali-site">Токен үүсгэх ↗</a> — доод талд Generate token дараад гарсан кодыг энд буулгана. Токен зөвхөн энэ төхөөрөмжийн хөтөчид хадгалагдана.</div>'+
     '<hr><label>Нөөц файл</label><div class="row"><button class="btn" data-a="exp">⬇ data.json татах</button><label class="btn">⬆ data.json оруулах<input type="file" id="sImp" accept=".json,application/json" hidden></label><button class="btn warn" data-a="reset">↺ Нийтэлсэн хувилбар руу буцах</button></div>'+
     '<div class="dlg-act"><button class="btn" data-a="cancel">Болих</button><button class="btn pri" data-a="ok">Хадгалах</button></div>',
   function(b,close){
@@ -434,15 +436,33 @@ function ghPut(g,path,b64,msg){var url='https://api.github.com/repos/'+g.owner+'
   return fetch(url+'?ref='+encodeURIComponent(g.branch),{headers:H,cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).then(function(j){
     return fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:msg,content:b64,branch:g.branch,sha:j.sha})});}).then(function(r){
     if(!r.ok)return r.json().then(function(e){throw new Error((r.status===401||r.status===403?'Токен буруу эсвэл эрх хүрэлцэхгүй. ':'')+(e.message||r.status));});return r.json();});}
-function publish(){var g=ghCfg();if(!g.token){toast('Эхлээд ⚙ Тохиргоо хэсэгт GitHub токеноо оруулна уу.',3500);settingsDialog();return;}
-  if(!confirm('Өөрчлөлтүүдийг '+g.owner+'/'+g.repo+' сайт руу нийтлэх үү?'))return;
+function tokenDialog(next){var g=ghCfg();
+  dialog('<h3>🔑 Нэг удаагийн тохиргоо</h3>'+
+    '<div class="hint" style="font-size:.82rem;color:#444;line-height:1.6">Засвараа сайт руу шууд гаргахын тулд GitHub зөвшөөрлийн түлхүүр (токен) нэг удаа хэрэгтэй.<br>'+
+    '<b>1.</b> Доорх товчийг дарна (GitHub-д нэвтэрсэн байх).<br><b>2.</b> Хуудасны доод талд <b>Generate token</b> дарна.<br><b>3.</b> Гарч ирсэн <b>ghp_…</b> кодыг хуулаад энд буулгана.</div>'+
+    '<div style="margin:12px 0"><a class="btn pri" target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo&description=batbaigali-site">1. Токен үүсгэх хуудас нээх ↗</a></div>'+
+    '<label>3. Токеноо энд буулгана</label><input id="tkIn" type="password" placeholder="ghp_…" value="'+esc(g.token||'')+'">'+
+    '<div class="hint">Токен зөвхөн энэ төхөөрөмжийн хөтөчид хадгалагдана. Дараагийн удаа дахиж асуухгүй.</div>'+
+    '<div class="dlg-act"><button class="btn" data-a="cancel">Болих</button><button class="btn pri" data-a="ok">Хадгалаад нийтлэх</button></div>',
+  function(b,close){b.querySelector('[data-a=cancel]').onclick=close;
+    b.querySelector('[data-a=ok]').onclick=function(){var v=$('#tkIn',b).value.trim();if(!v){toast('Токеноо буулгана уу');return;}
+      g.token=v;ls(GH_KEY,JSON.stringify(g));close();if(next)next();};});}
+function siteUrl(){return location.origin+location.pathname;}
+function waitLive(json,t){var tries=0;t.textContent='Сайт шинэчлэгдэхийг хүлээж байна… (1–2 мин)';
+  (function poll(){tries++;fetch(siteUrl()+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(h){
+    if(h.indexOf(json)>-1){t.remove();doneDialog(true);}else if(tries<40)setTimeout(poll,6000);else{t.remove();doneDialog(false);}}).catch(function(){if(tries<40)setTimeout(poll,6000);});})();}
+function doneDialog(live){dialog('<h3>✓ Хадгалагдлаа</h3><p style="line-height:1.6;margin-bottom:6px">'+(live?'Өөрчлөлт сайт дээр гарлаа.':'Өөрчлөлт GitHub-д хадгалагдсан. Сайт хэдэн минутын дараа шинэчлэгдэнэ (хуудсаа дахин ачаална уу).')+'</p>'+
+  '<div class="dlg-act"><button class="btn" data-a="stay">Засварлах үргэлжлүүлэх</button><a class="btn pri" href="'+esc(siteUrl())+'">Сайт руу очих →</a></div>',
+  function(b,close){b.querySelector('[data-a=stay]').onclick=close;});}
+function publish(){var g=ghCfg();if(!g.token){tokenDialog(publish);return;}
+  if(!ON_GH){alert('Нийтлэх нь зөвхөн github.io сайт дээрээс ажиллана.');return;}
   var data=clone(D),jobs=[],n=0,stamp=Date.now().toString(36);
   (function walk(o){Object.keys(o).forEach(function(k){var v=o[k];if(v&&typeof v==='object')walk(v);
     else if(typeof v==='string'&&/^data:image\//.test(v)){var m=v.match(/^data:image\/(\w+);base64,(.*)$/);if(!m)return;var ext=m[1]==='jpeg'?'jpg':m[1];var p='images/up-'+stamp+'-'+(n++)+'.'+ext;jobs.push([p,m[2]]);o[k]=p;}});})(data);
   var t=el('div','toast','Нийтэлж байна…');document.body.appendChild(t);
   var chain=Promise.resolve();jobs.forEach(function(j,i){chain=chain.then(function(){t.textContent='Зураг хуулж байна '+(i+1)+'/'+jobs.length+'…';return ghPut(g,j[0],j[1],'Зураг нэмэв: '+j[0]);});});
   chain.then(function(){t.textContent='Сайтыг шинэчилж байна…';return buildHtml(data);}).then(function(h){return ghPut(g,'index.html',b64utf8(h),'Сайтын агуулгыг шинэчлэв');})
-  .then(function(){t.remove();PUBLISHED=clone(data);ls(DRAFT_KEY,null);status();toast('✓ Нийтэллээ! 1–2 минутын дараа сайт дээр харагдана.',5000);})
+  .then(function(){PUBLISHED=clone(data);D=clone(data);ls(DRAFT_KEY,null);status();waitLive(JSON.stringify(data,null,1).replace(/</g,'\\u003c'),t);})
   .catch(function(e){t.remove();alert('Нийтэлж чадсангүй: '+e.message+'\n\nОронд нь "⬇ index.html татах" дарж GitHub дээр гараар солих боломжтой.');});
 }
 
